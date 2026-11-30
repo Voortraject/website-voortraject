@@ -109,7 +109,8 @@ Wilt u niet dat uw gesprek wordt opgenomen, dan kunt u daartegen bezwaar maken (
 • Het opnemen van telefoongesprekken voor kwaliteitsbewaking en opleiding, het vastleggen van gemaakte afspraken en de afhandeling van klachten. Grondslag: gerechtvaardigd belang (zie paragraaf 6).
 • Het benaderen van uitvoerders en relaties met informatie over onze dienstverlening. Grondslag: gerechtvaardigd belang; waar wettelijk vereist vragen wij uw toestemming.
 • Het beheren en beveiligen van onze website. Grondslag: gerechtvaardigd belang.
-• Het meten welke advertenties tot een aanvraag leiden (Meta-pixel, zie paragraaf 8). Grondslag: toestemming.`,
+• Het meten welke advertenties tot een aanvraag leiden (Meta-pixel, zie paragraaf 8). Grondslag: toestemming.
+• Het meten waar bezoekers vastlopen in de aanmeldroute op mijn.voortraject.nl, om die te verbeteren (Microsoft Clarity, zie paragraaf 8). Grondslag: toestemming (artikel 6, eerste lid, onderdeel a, AVG).`,
   },
   {
     title: "8. Met wie delen wij uw gegevens?",
@@ -126,6 +127,8 @@ WhatsApp. Wij kunnen u via WhatsApp berichten sturen over uw aanvraag en uw offe
 Om onze formulieren te beschermen tegen spam en bots gebruiken wij Cloudflare Turnstile. In de [Turnstile Privacy Addendum](https://www.cloudflare.com/turnstile-privacy-policy/) leest u hoe Cloudflare daarbij met uw gegevens omgaat.
 
 Om typefouten in uw e-mailadres te voorkomen, controleren onze formulieren of er op het domein van uw e-mailadres mail kan aankomen; daarvoor gaat alleen het deel na de @ (bijvoorbeeld "gmail.com"), niet uw volledige e-mailadres, naar de DNS-dienst van Cloudflare.
+
+Microsoft Clarity. Op mijn.voortraject.nl, waar u zich aanmeldt voor onze subsidiedienst en uw persoonlijke pagina vindt, gebruiken wij Microsoft Clarity van Microsoft Corporation, die de gegevens als verwerker in onze opdracht verwerkt. Zo zien wij waar bezoekers in de aanmeldroute vastlopen en kunnen wij die verbeteren. Clarity maakt heatmaps en opnames van een bezoek (muisbewegingen, klikken en scrollen) en geeft door welke stap van de aanmelding u bereikt. Clarity laadt pas nadat u in de balk onderaan de pagina op "Akkoord" heeft geklikt; zonder uw toestemming wordt Clarity niet geladen. Alles wat u invult en de inhoud van uw persoonlijke pagina worden afgeschermd en niet naar Microsoft gestuurd. Alleen de vaste teksten van de aanmeldroute, zoals de vragen en de knoppen, zijn zichtbaar. Uw persoonlijke inloglinks geven wij niet door. Microsoft kan de gegevens in de Verenigde Staten verwerken en is gecertificeerd onder het EU-VS Data Privacy Framework (zie paragraaf 9). Hoe lang Clarity de gegevens bewaart, leest u in paragraaf 10. U kunt uw toestemming altijd intrekken: klik onderaan de pagina op "Cookies" en kies "Liever niet". Clarity stopt dan en laadt bij een volgend bezoek niet meer. Uw keuze wordt in uw browser bewaard; op een ander apparaat of in een andere browser vragen wij het opnieuw.
 
 Meta-pixel. Om te meten welke advertenties op Facebook en Instagram tot een aanvraag leiden, gebruiken wij de Meta-pixel van Meta Platforms Ireland Ltd. De pixel laadt alleen na toestemming via het cookievenster. Meta ontvangt dan welke pagina's bezocht worden, of er een aanvraag is gedaan en technische gegevens zoals het IP-adres. Naam, e-mailadres, telefoonnummer en adres sturen wij niet naar Meta. Voor het verzamelen en doorgeven van deze gegevens zijn wij samen met Meta verantwoordelijk (artikel 26 AVG); wat Meta er daarna mee doet, valt onder het privacybeleid van Meta. Zie ook de cookieverklaring.
 
@@ -148,6 +151,7 @@ Voor websiteanalyse, e-mail en de beveiliging van onze formulieren maken wij geb
 • Inkomensverklaring met BSN: wij verwijderen het document met het BSN automatisch binnen een week nadat wij het besluit van het SNN over de subsidieaanvraag hebben ontvangen. Bij een afwijzing bewaren wij het document totdat een eventueel bezwaar is afgerond, maar nooit langer dan zes maanden na het besluit (zie paragraaf 5);
 • BSN, bankrekeningnummer (IBAN) en geboortedatum voor een ISDE-aanvraag: tot de aanvraag bij de RVO is ingediend, en nooit langer dan 90 dagen na ontvangst (zie paragraaf 5);
 • Gespreksopnames van telefoongesprekken: zolang uw dossier loopt; daarna verwijderen wij de opname en de uitwerking daarvan. Afspraken die voor uw traject van belang zijn, leggen wij als aantekening in uw dossier vast; die aantekening valt onder de bewaartermijn voor projectdossiers;
+• Gegevens van Microsoft Clarity: opnames van een bezoek 30 dagen; heatmaps, klikgegevens en opnames die wij markeren om later terug te kijken 9 maanden. Daarna verwijdert Microsoft deze gegevens;
 • Websitegegevens: maximaal 2 jaar.`,
   },
   {
@@ -204,7 +208,7 @@ const Privacy = () => {
               Privacyverklaring Voortraject
             </h1>
             <p className="hs-tekst mt-2 mb-8 text-[15px] italic md:mb-10">
-              Versie 17 november 2026
+              Versie 30 november 2026
             </p>
 
             {sections.map((section) => (
