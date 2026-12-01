@@ -43,11 +43,13 @@ describe("/subsidies/aanvragen", () => {
     expect(screen.getByRole("link", { name: "Meld je aan voor ISDE" })).toHaveAttribute("href", `${AANMELDEN_URL}?regeling=isde`);
   });
 
-  it("noemt beide vergoedingen", () => {
+  it("noemt geen bedragen of percentages (eigenaar 01-12-2026)", () => {
     const { container } = toon(SubsidieAanvragen);
-    const prijzen = container.querySelector("#prijzen") as HTMLElement;
-    expect(within(prijzen).getByText("€275")).toBeInTheDocument();
-    expect(within(prijzen).getByText("7,5%")).toBeInTheDocument();
+    expect(container.querySelector("#prijzen")).toBeNull();
+    // Ook niet in de bron, dus ook niet in de meta-description of de FAQ-JSON-LD.
+    const code = lees("src/pages/SubsidieAanvragen.tsx").replace(/^\s*\/\/.*$/gm, "");
+    expect(container.textContent).not.toMatch(/€|\d\s*%|procent/);
+    expect(code).not.toMatch(/€|\d\s*%|procent/);
   });
 
   it("zet de eigen slot-CTA in het donkere footerpaneel", () => {
