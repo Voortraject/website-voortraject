@@ -435,7 +435,11 @@ export const StapGegevens = ({ input, adres, onOntgrendeld, overzichtUrl }: Stap
           label tonen we wel, compact: dat is gratis informatie over dít huis.
 
           Bij nul regelingen (of een bronfout) laten we de telling weg: "0
-          regelingen gevonden" vlak boven een gegevensvraag is geen aanbod. */}
+          regelingen gevonden" vlak boven een gegevensvraag is geen aanbod.
+
+          Onder de telling stond "Vul je gegevens in, dan zie je ze meteen."
+          Weg (eigenaar 01-12-2026): de kop "Nog één stap tot je overzicht" en
+          het formulier eronder zeggen dat al. */}
       <div
         className={`instap-tegel-groen instap-in rounded-[24px] p-[18px] shadow-instap-tegel sm:p-[26px] ${naarAchtergrond}`}
         style={{ ["--i" as string]: 2 }}
@@ -461,21 +465,18 @@ export const StapGegevens = ({ input, adres, onOntgrendeld, overzichtUrl }: Stap
               </div>
             )}
             {telling > 0 && (
-              <>
-                <div className="mt-3.5 flex items-center gap-2.5 sm:mt-[18px]">
-                  <span
-                    className="instap-display text-[48px] leading-[0.95] tracking-[-0.03em] text-instap-subsidie sm:text-[52px]"
-                    aria-hidden="true"
-                  >
-                    {teller}
-                  </span>
-                  <span className="sr-only">{telling}</span>
-                  <p className="text-[18px] font-bold leading-snug text-primary">
-                    {telling === 1 ? "regeling gevonden" : "regelingen gevonden"}
-                  </p>
-                </div>
-                <p className="mt-1 text-[15px] leading-snug text-instap-zacht">Vul je gegevens in, dan zie je ze meteen.</p>
-              </>
+              <div className="mt-3.5 flex items-center gap-2.5 sm:mt-[18px]">
+                <span
+                  className="instap-display text-[48px] leading-[0.95] tracking-[-0.03em] text-instap-subsidie sm:text-[52px]"
+                  aria-hidden="true"
+                >
+                  {teller}
+                </span>
+                <span className="sr-only">{telling}</span>
+                <p className="text-[18px] font-bold leading-snug text-primary">
+                  {telling === 1 ? "regeling gevonden" : "regelingen gevonden"}
+                </p>
+              </div>
             )}
           </div>
         </div>
