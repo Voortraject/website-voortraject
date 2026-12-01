@@ -442,13 +442,6 @@
     background: linear-gradient(180deg, hsl(var(--instap-groen-boven)) 0%, hsl(var(--instap-groen-midden)) 50%, hsl(var(--card)) 100%);
   }
 
-  /* Het ronde icoon rechtsboven, zoals de kaarten in het CRM. */
-  .instap-rondje {
-    background: linear-gradient(145deg, hsl(var(--instap-ink-zacht)), hsl(var(--primary)));
-    color: hsl(var(--primary-foreground));
-    box-shadow: 0 8px 18px hsl(var(--primary) / 0.25);
-  }
-
   /* Voortgang: afgerond groen met vinkje, nu inktblauw, straks wit. */
   .instap-stap-klaar {
     background: linear-gradient(145deg, hsl(var(--instap-subsidie-licht)), hsl(var(--subsidie)));

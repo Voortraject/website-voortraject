@@ -1,6 +1,6 @@
 import { FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Check, Home, Loader2, MapPin } from "lucide-react";
+import { Check, Loader2, MapPin } from "lucide-react";
 
 import { SUBSIDIECHECK_BELOFTES } from "@/config/beloftes";
 import { GEMIDDELDE_REGELINGEN_ZIN } from "@/config/cijfers";
@@ -339,19 +339,12 @@ export const StapAdres = ({
         className="instap-tegel instap-in rounded-[24px] p-[18px] shadow-instap-tegel sm:p-[26px]"
         style={{ ["--i" as string]: 3 }}
       >
-        <div className="flex items-center justify-between gap-3">
-          <span className="text-[13.5px] font-bold tracking-[0.02em] text-primary/75 sm:text-[14px]">Jouw adres</span>
-          <span
-            className="instap-rondje flex h-10 w-10 shrink-0 items-center justify-center rounded-full sm:h-11 sm:w-11"
-            aria-hidden="true"
-          >
-            <Home size={20} strokeWidth={1.8} />
-          </span>
-        </div>
-
-        {/* Adres: compacte bevestiging (bv. vanaf de homepage) of invulvelden. */}
+        {/* Adres: compacte bevestiging (bv. vanaf de homepage) of invulvelden.
+            Geen kopje "Jouw adres" met huisrondje erboven (eigenaar 01-12-2026):
+            de labels zeggen het al, en zonder die regel past de hele stap met
+            de keuzes open op een laptopscherm, knop inbegrepen. */}
         {bevestigdAdres ? (
-          <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <span className="instap-herkend inline-flex items-center gap-2 rounded-full py-[7px] pl-2 pr-3.5 text-[14.5px] font-bold">
               <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-instap-subsidie text-primary-foreground">
                 <MapPin size={12} strokeWidth={2.5} aria-hidden="true" />
@@ -373,7 +366,7 @@ export const StapAdres = ({
                 één regel. "Optioneel" staat in het veld zelf, zodat de drie
                 labels op één regel passen; voor schermlezers staat het in het
                 label. */}
-            <div className="mt-3.5 grid grid-cols-[1.15fr_0.95fr_1.15fr] items-end gap-2 sm:grid-cols-[1.4fr_1fr_1fr] sm:gap-3">
+            <div className="grid grid-cols-[1.15fr_0.95fr_1.15fr] items-end gap-2 sm:grid-cols-[1.4fr_1fr_1fr] sm:gap-3">
               <div className="min-w-0">
                 <label htmlFor="sc-postcode" className="mb-1.5 block text-[13px] font-bold text-primary sm:text-[14px]">
                   Postcode
