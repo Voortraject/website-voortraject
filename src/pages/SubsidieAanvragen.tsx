@@ -39,20 +39,17 @@ import { AANMELDEN_URL, aanmeldUrl, type AanmeldRegeling } from "@/lib/aanmelden
 // zonder dat het werk via ons loopt. Aanmelden gebeurt in het bewonersportaal op
 // mijn.voortraject.nl (zie src/lib/aanmelden.ts).
 //
-// De bedragen en afspraken komen uit de vastgestelde voorwaarden van 17-11-2026
-// (CRM, subsidiedienst_voorwaarden, versies 2026-11-17 en 2026-11-17-percentage)
-// en de standaard per regeling in Instellingen (subsidiedienst_regelingen):
-// Nij Begun vast € 275 vooraf, de rest 7,5% van de subsidie. Verandert daar iets,
-// pas dan deze pagina mee aan.
+// Geen bedragen of percentages op deze pagina (eigenaar 01-12-2026): met een
+// prijs op de site denken mensen dat ze ook voor onze gratis hulp via de
+// uitvoerders moeten betalen. De vergoeding ziet de bewoner pas op de eigen
+// pagina, in de voorwaarden, voordat die akkoord geeft.
 //
 // Schrijfregels van de eigenaar voor de dienst: je-vorm, luchtig, geen bezwaar
 // voorzeggen, en geen "gratis" of "kost" (hier betaal je wel iets). Eén
 // uitzondering (eigenaar 25-11-2026): de uitleg "gratis via onze uitvoerders,
 // anders tegen een vergoeding", die op alle subsidiepagina's gelijk luidt.
 
-const LAATST_BIJGEWERKT = "november 2026";
-const VASTE_VERGOEDING = "€275";
-const PERCENTAGE = "7,5%";
+const LAATST_BIJGEWERKT = "december 2026";
 
 const faqs: Vraag[] = [
   {
@@ -64,12 +61,8 @@ const faqs: Vraag[] = [
     a: "Nee. Bij Nij Begun vragen we de subsidie aan voordat het werk begint. Een aannemer uit het Nij Begun-netwerk doet het werk, en daarna vragen we per factuur het geld voor je aan. Bij ISDE en bij Nij Begun met terugwerkende kracht is het werk al gedaan en vragen we achteraf aan.",
   },
   {
-    q: "Wanneer betaal ik?",
-    a: `Bij Nij Begun, als het werk nog moet gebeuren, betaal je ${VASTE_VERGOEDING} vooraf, na je akkoord. Bij VVG, ISDE en Nij Begun met terugwerkende kracht betaal je niets vooraf: krijg je subsidie, dan betaal je ${PERCENTAGE} van dat bedrag. Alle bedragen zijn inclusief btw.`,
-  },
-  {
     q: "En als mijn aanvraag wordt afgewezen?",
-    a: `Dan kijken we of een bezwaar kans maakt, en zo ja, dan maken we het voor je. Dat zit er gewoon bij in. Levert het niets op, dan krijg je bij Nij Begun je ${VASTE_VERGOEDING} terug en betaal je bij een percentage niets. De precieze afspraken lees je voordat je akkoord geeft.`,
+    a: "Dan kijken we of een bezwaar kans maakt, en zo ja, dan maken we het voor je. Dat zit er gewoon bij in. Levert het niets op, dan betaal je ons niets. De precieze afspraken lees je voordat je akkoord geeft.",
   },
   {
     q: "Heb ik DigiD nodig?",
@@ -144,37 +137,11 @@ const RegelingTegel = ({
   </div>
 );
 
-/** Een prijstegel: het bedrag groot, wat het inhoudt eronder. */
-const PrijsTegel = ({
-  bedrag,
-  bij,
-  titel,
-  regels,
-}: {
-  bedrag: string;
-  bij: string;
-  titel: string;
-  regels: string[];
-}) => (
-  <div className="hs-tegel hs-blauw-zacht p-[18px] md:p-7" data-veer>
-    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-      <span className="font-display text-[44px] font-bold leading-none tracking-[-0.03em] text-primary md:text-[52px]">{bedrag}</span>
-      <span className="hs-tekst text-[15px] leading-[1.45]">{bij}</span>
-    </div>
-    <h3 className="hs-h3 mt-4">{titel}</h3>
-    <ul className="mt-2">
-      {regels.map((r) => (
-        <VinkRegel key={r}>{r}</VinkRegel>
-      ))}
-    </ul>
-  </div>
-);
-
 const SubsidieAanvragen = () => (
   <div className="min-h-screen bg-background text-foreground">
     <Seo
       title="Subsidie aanvragen? Wij regelen het voor je | Voortraject"
-      description={`Wij doen je subsidieaanvraag voor Nij Begun, VVG en ISDE bij SNN of RVO. Nij Begun ${VASTE_VERGOEDING} vooraf, de rest ${PERCENTAGE} van je subsidie. Meld je online aan.`}
+      description="Wij doen je subsidieaanvraag voor Nij Begun, VVG en ISDE bij SNN of RVO. We checken of het past, controleren je stukken en dienen in. Meld je online aan."
       path="/subsidies/aanvragen"
       jsonLd={{
         "@context": "https://schema.org",
@@ -198,7 +165,6 @@ const SubsidieAanvragen = () => (
         }
         intro="Is het werk al klaar, of heb je al een aannemer? Wij zoeken uit welke stukken nodig zijn, controleren ze en dienen je aanvraag in bij SNN of RVO. Jij stuurt je stukken, wij doen de rest."
         knop={<AanmeldKnop />}
-        tweede={<PijlLink href="#prijzen">Bekijk wat je betaalt</PijlLink>}
         naast={
           <HeroLijst
             vlak="hs-blauw-zacht"
@@ -289,40 +255,8 @@ const SubsidieAanvragen = () => (
         </div>
       </Sectie>
 
-      {/* 4. WAT BETAAL JE */}
-      <Sectie id="prijzen">
-        <Kop2 midden lead="Wat je betaalt hangt af van de regeling. Alle bedragen zijn inclusief btw.">
-          Wat <Accent>betaal</Accent> je?
-        </Kop2>
-        <div className="mx-auto mt-7 grid max-w-5xl grid-cols-1 gap-3 md:mt-10 md:grid-cols-2 md:gap-5">
-          <PrijsTegel
-            bedrag={VASTE_VERGOEDING}
-            bij="eenmalig, vooraf"
-            titel="Nij Begun, als het werk nog moet gebeuren"
-            regels={[
-              "Je betaalt na je akkoord, daarna beginnen we",
-              "Bezwaar zit erbij in",
-              "Afgewezen en levert bezwaar niets op? Dan krijg je alles terug",
-            ]}
-          />
-          <PrijsTegel
-            bedrag={PERCENTAGE}
-            bij="van de subsidie die je krijgt"
-            titel="VVG, ISDE en Nij Begun met terugwerkende kracht"
-            regels={[
-              "Je betaalt niets vooraf",
-              "Krijg je geen subsidie, dan betaal je meestal niets",
-              "Voorbeeld: krijg je €10.000, dan betaal je €750",
-            ]}
-          />
-        </div>
-        <p className="hs-tekst mx-auto mt-4 max-w-3xl text-center text-[13.5px] leading-[1.5] md:mt-6">
-          Je hebt 14 dagen bedenktijd. Alle afspraken lees je op je eigen pagina, voordat je akkoord geeft.
-        </p>
-      </Sectie>
-
-      {/* 5. ZO WERKT HET */}
-      <Sectie band>
+      {/* 4. ZO WERKT HET */}
+      <Sectie>
         <Kop2 lead="Alles loopt via je eigen pagina op mijn.voortraject.nl. Daar zie je wat we nodig hebben en hoe je aanvraag ervoor staat.">
           Zo <Accent>werkt</Accent> het
         </Kop2>
@@ -334,8 +268,8 @@ const SubsidieAanvragen = () => (
         />
       </Sectie>
 
-      {/* 6. FAQ */}
-      <SubsidieFaq faqs={faqs} />
+      {/* 5. FAQ */}
+      <SubsidieFaq faqs={faqs} band />
     </main>
 
     <Footer
