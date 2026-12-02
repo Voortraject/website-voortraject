@@ -94,8 +94,8 @@ const artikelen: Artikel[] = [
   {
     titel: "8. Schade melden",
     onderdelen: [
-      "Meld schade zo snel mogelijk, uiterlijk binnen 2 maanden nadat je die ontdekte. Meld je later, dan kun je ons er niet meer op aanspreken.",
-      "Je recht op schadevergoeding vervalt 5 jaar na het einde van de afspraak.",
+      "Meld schade zo snel mogelijk nadat je die ontdekte.",
+      "Wil je ons aansprakelijk stellen, doe dat dan binnen 1 jaar nadat je de schade ontdekte of had kunnen ontdekken, en uiterlijk 5 jaar na het einde van de afspraak. Daarna vervalt je recht.",
     ],
   },
   {
