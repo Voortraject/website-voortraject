@@ -1,12 +1,12 @@
 import {
   Building2,
-  Coins,
   FileCheck,
   FolderCheck,
   Globe,
   ListChecks,
   Scale,
   Send,
+  Star,
   Trees,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -32,6 +32,8 @@ import {
   type RondjeKleur,
   type Vraag,
 } from "@/components/subsidies/SubsidiePagina";
+import { CIJFER_GOOGLE } from "@/config/cijfers";
+import { useGoogleReviews } from "@/hooks/useGoogleReviews";
 import { AANMELDEN_URL, aanmeldUrl, type AanmeldRegeling } from "@/lib/aanmelden";
 
 // De subsidiedienst: Voortraject doet de subsidieaanvraag van een bewoner, ook
@@ -72,9 +74,28 @@ const faqs: Vraag[] = [
 const stappen = [
   { n: "01", t: "Meld je aan", d: "Vul je adres in en beantwoord een paar vragen." },
   { n: "02", t: "Geef akkoord", d: "Op je eigen pagina lees je de afspraken en geef je akkoord." },
-  { n: "03", t: "Stuur je stukken", d: "Zet ze op je pagina en teken de machtiging. Wij controleren alles." },
+  { n: "03", t: "Stuur je stukken", d: "Zet ze op je pagina en teken de machtiging." },
   { n: "04", t: "Wij dienen in", d: "Bij SNN of RVO. Op je pagina zie je hoe het ervoor staat." },
 ];
+
+/**
+ * Onze Google-score als derde punt in de hero: wie ons niet kent, geeft hier
+ * zijn aanvraag uit handen, en dan is vertrouwen de grootste drempel. Live uit
+ * de Google-sync, met dezelfde gemeten terugval als het cijferblok op de
+ * homepage. Geen link: een uitgang naast de hoofdknop willen we niet.
+ */
+const GoogleScore = () => {
+  const { stats } = useGoogleReviews();
+  const score = (stats?.rating ?? CIJFER_GOOGLE.terugval).toLocaleString("nl-NL", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  return (
+    <>
+      Klanten geven ons een <strong>{score}</strong> op Google
+    </>
+  );
+};
 
 /** De oker knop naar het aanmelden, zonder regeling: die kiest de bewoner zelf. */
 const AanmeldKnop = () => <CtaButton href={AANMELDEN_URL}>Meld je aan</CtaButton>;
@@ -152,7 +173,7 @@ const SubsidieAanvragen = () => (
             items={[
               { Icon: FileCheck, tekst: <><strong>Nij Begun, VVG en ISDE</strong>, bij SNN of RVO</> },
               { Icon: Scale, tekst: <><strong>Bezwaar</strong> zit erbij in</> },
-              { Icon: Coins, tekst: <><strong>Geen subsidie?</strong> Dan betaal je meestal niets</> },
+              { Icon: Star, tekst: <GoogleScore /> },
             ]}
           />
         }
@@ -187,7 +208,7 @@ const SubsidieAanvragen = () => (
             kleur="provincie"
             vlak="hs-tint-provincie"
             regels={[
-              "Woning in Groningen of Noord-Drenthe",
+              <>Woning in Groningen of <span className="whitespace-nowrap">Noord-Drenthe</span></>,
               "Je gaat isoleren, of deed dat tussen april 2023 en juni 2025",
             ]}
             regeling="nij-begun"
