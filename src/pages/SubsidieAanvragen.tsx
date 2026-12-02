@@ -72,7 +72,7 @@ const faqs: Vraag[] = [
 ];
 
 const stappen = [
-  { n: "01", t: "Meld je aan", d: "Vul je adres in en beantwoord een paar vragen." },
+  { n: "01", t: "Start je aanvraag", d: "Vul je adres in en beantwoord een paar vragen." },
   { n: "02", t: "Geef akkoord", d: "Op je eigen pagina lees je de afspraken en geef je akkoord." },
   { n: "03", t: "Stuur je stukken", d: "Zet ze op je pagina en teken de machtiging." },
   { n: "04", t: "Wij dienen in", d: "Bij SNN of RVO. Op je pagina zie je hoe het ervoor staat." },
@@ -97,8 +97,13 @@ const GoogleScore = () => {
   );
 };
 
-/** De oker knop naar het aanmelden, zonder regeling: die kiest de bewoner zelf. */
-const AanmeldKnop = () => <CtaButton href={AANMELDEN_URL}>Meld je aan</CtaButton>;
+/**
+ * De oker knop naar het aanmelden, zonder regeling: die kiest de bewoner zelf.
+ * "Start je aanvraag" en niet "Meld je aan" (eigenaar 02-12-2026): aanmelden
+ * klinkt als een account of een inschrijving, niet als "regel mijn subsidie".
+ */
+const KNOP_TEKST = "Start je aanvraag";
+const AanmeldKnop = () => <CtaButton href={AANMELDEN_URL}>{KNOP_TEKST}</CtaButton>;
 
 /**
  * Een tegel per regeling, met een link die meteen die regeling kiest. Naast
@@ -154,7 +159,7 @@ const SubsidieAanvragen = () => (
         })),
       }}
     />
-    <Header ctaNaElement="subsidie-hero-knop" />
+    <Header ctaNaElement="subsidie-hero-knop" cta={{ href: AANMELDEN_URL, label: KNOP_TEKST }} />
 
     <main>
       {/* 1. HERO */}
@@ -186,7 +191,7 @@ const SubsidieAanvragen = () => (
         </Kop2>
         <WaaromTegels
           redenen={[
-            { Icon: ListChecks, t: "We checken of het past", d: "Past de regeling niet, dan stoppen we. Je betaalt dan niets." },
+            { Icon: ListChecks, t: "We checken of het past", d: "Past de regeling niet, dan stoppen we." },
             { Icon: FolderCheck, t: "We controleren je stukken", d: "Je ziet precies wat er nodig is. Wij kijken alles na." },
             { Icon: Send, t: "We dienen de aanvraag in", d: "Namens jou, met een machtiging. Vragen van SNN of RVO doen wij." },
             { Icon: Scale, t: "Bezwaar zit erbij in", d: "Afgewezen? Dan maken we bezwaar als dat kans maakt." },
@@ -196,7 +201,7 @@ const SubsidieAanvragen = () => (
 
       {/* 3. VOOR WIE: regionaal in de provinciekleur, ISDE landelijk in inktblauw */}
       <Sectie band>
-        <Kop2 midden lead="Kies je subsidie. Twijfel je? Meld je gewoon aan, dan zoeken wij het uit.">
+        <Kop2 midden lead="Kies je subsidie. Twijfel je? Start gewoon je aanvraag, dan zoeken wij het uit.">
           Voor <Accent>wie</Accent> is het?
         </Kop2>
         {/* lg:gap-y-0: de tegels delen hun rijen (subgrid), en een rijafstand
@@ -212,7 +217,7 @@ const SubsidieAanvragen = () => (
               "Je gaat isoleren, of deed dat tussen april 2023 en juni 2025",
             ]}
             regeling="nij-begun"
-            linkTekst="Meld je aan voor Nij Begun"
+            linkTekst="Start je aanvraag voor Nij Begun"
           />
           <RegelingTegel
             titel="VVG"
@@ -221,7 +226,7 @@ const SubsidieAanvragen = () => (
             vlak="hs-tint-provincie"
             regels={["Woning in de provincie Groningen of een deel van Drenthe", "Wij zoeken uit welk bedrag bij je past"]}
             regeling="vvg"
-            linkTekst="Meld je aan voor VVG"
+            linkTekst="Start je aanvraag voor VVG"
           />
           <RegelingTegel
             titel="ISDE, in heel Nederland"
@@ -230,7 +235,7 @@ const SubsidieAanvragen = () => (
             vlak="hs-blauw-zacht"
             regels={["Je bent eigenaar en woont er zelf", "Een bedrijf heeft het werk al gedaan, zoals een warmtepomp"]}
             regeling="isde"
-            linkTekst="Meld je aan voor ISDE"
+            linkTekst="Start je aanvraag voor ISDE"
           />
         </div>
       </Sectie>

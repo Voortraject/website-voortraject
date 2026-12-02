@@ -284,7 +284,7 @@ export const SubsidieFaq = ({ faqs, band = false }: { faqs: Vraag[]; band?: bool
   return (
     <Sectie band={band} labelledBy="faq-titel">
       <div className="mx-auto max-w-[820px]">
-        <Kop2 id="faq-titel" midden lead="Wat we het vaakst gevraagd krijgen, kort beantwoord.">
+        <Kop2 id="faq-titel" midden>
           Veelgestelde <Accent>vragen</Accent>
         </Kop2>
         <ul className="mt-6 grid gap-2.5 md:mt-8">

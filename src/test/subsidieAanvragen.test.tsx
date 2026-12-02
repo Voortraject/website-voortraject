@@ -30,7 +30,7 @@ describe("/subsidies/aanvragen", () => {
     const { container } = toon(SubsidieAanvragen);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     const hero = container.querySelector("#subsidie-hero-knop") as HTMLElement;
-    const knop = within(hero).getByRole("link", { name: "Meld je aan" });
+    const knop = within(hero).getByRole("link", { name: "Start je aanvraag" });
     expect(knop).toHaveClass("hs-knop-oker");
     expect(knop).toHaveAttribute("href", AANMELDEN_URL);
     expect(AANMELDEN_URL).toBe("https://mijn.voortraject.nl/aanmelden");
@@ -38,9 +38,9 @@ describe("/subsidies/aanvragen", () => {
 
   it("kiest de regeling vooraf met ?regeling=, zoals het portaal hem leest", () => {
     toon(SubsidieAanvragen);
-    expect(screen.getByRole("link", { name: "Meld je aan voor Nij Begun" })).toHaveAttribute("href", `${AANMELDEN_URL}?regeling=nij-begun`);
-    expect(screen.getByRole("link", { name: "Meld je aan voor VVG" })).toHaveAttribute("href", `${AANMELDEN_URL}?regeling=vvg`);
-    expect(screen.getByRole("link", { name: "Meld je aan voor ISDE" })).toHaveAttribute("href", `${AANMELDEN_URL}?regeling=isde`);
+    expect(screen.getByRole("link", { name: "Start je aanvraag voor Nij Begun" })).toHaveAttribute("href", `${AANMELDEN_URL}?regeling=nij-begun`);
+    expect(screen.getByRole("link", { name: "Start je aanvraag voor VVG" })).toHaveAttribute("href", `${AANMELDEN_URL}?regeling=vvg`);
+    expect(screen.getByRole("link", { name: "Start je aanvraag voor ISDE" })).toHaveAttribute("href", `${AANMELDEN_URL}?regeling=isde`);
   });
 
   it("noemt geen bedragen of percentages (eigenaar 01-12-2026)", () => {
@@ -52,11 +52,18 @@ describe("/subsidies/aanvragen", () => {
     expect(code).not.toMatch(/€|\d\s*%|procent/);
   });
 
+  it("laat de oker knop in de header ook naar het aanmelden wijzen, niet naar de subsidiecheck", () => {
+    const { container } = toon(SubsidieAanvragen);
+    const kopKnop = container.querySelector("header a.hs-kop-cta") as HTMLElement;
+    expect(kopKnop).toHaveAttribute("href", AANMELDEN_URL);
+    expect(kopKnop).toHaveTextContent("Start je aanvraag");
+  });
+
   it("zet de eigen slot-CTA in het donkere footerpaneel", () => {
     toon(SubsidieAanvragen);
     const footer = screen.getByRole("contentinfo");
     expect(within(footer).getByRole("heading", { name: "Laat je subsidieaanvraag aan ons over" })).toBeInTheDocument();
-    expect(within(footer).getByRole("link", { name: "Meld je aan" })).toHaveAttribute("href", AANMELDEN_URL);
+    expect(within(footer).getByRole("link", { name: "Start je aanvraag" })).toHaveAttribute("href", AANMELDEN_URL);
   });
 
   it("houdt zich aan de schrijfregels: geen em-dash, geen gratis of kost, geen u-vorm, geen hexkleuren", () => {
