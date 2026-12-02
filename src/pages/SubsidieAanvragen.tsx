@@ -4,7 +4,6 @@ import {
   FileCheck,
   FolderCheck,
   Globe,
-  KeyRound,
   ListChecks,
   Scale,
   Send,
@@ -63,10 +62,6 @@ const faqs: Vraag[] = [
   {
     q: "En als mijn aanvraag wordt afgewezen?",
     a: "Dan kijken we of bezwaar kans maakt en maken we het voor je. Levert het niets op, dan betaal je niets.",
-  },
-  {
-    q: "Heb ik DigiD nodig?",
-    a: "Nee. Je tekent een machtiging, zodat wij namens jou kunnen aanvragen.",
   },
   {
     q: "Ik las dat ik jullie niets betaal. Hoe zit dat?",
@@ -156,7 +151,7 @@ const SubsidieAanvragen = () => (
             kleur="ink"
             items={[
               { Icon: FileCheck, tekst: <><strong>Nij Begun, VVG en ISDE</strong>, bij SNN of RVO</> },
-              { Icon: KeyRound, tekst: <>We vragen <strong>nooit</strong> om je DigiD</> },
+              { Icon: Scale, tekst: <><strong>Bezwaar</strong> zit erbij in</> },
               { Icon: Coins, tekst: <><strong>Geen subsidie?</strong> Dan betaal je meestal niets</> },
             ]}
           />
@@ -173,7 +168,7 @@ const SubsidieAanvragen = () => (
             { Icon: ListChecks, t: "We checken of het past", d: "Past de regeling niet, dan stoppen we. Je betaalt dan niets." },
             { Icon: FolderCheck, t: "We controleren je stukken", d: "Je ziet precies wat er nodig is. Wij kijken alles na." },
             { Icon: Send, t: "We dienen de aanvraag in", d: "Namens jou, met een machtiging. Vragen van SNN of RVO doen wij." },
-            { Icon: Scale, t: "Bezwaar zit erbij in", d: "Afgewezen? Dan kijken we of bezwaar kans maakt en maken we het voor je." },
+            { Icon: Scale, t: "Bezwaar zit erbij in", d: "Afgewezen? Dan maken we bezwaar als dat kans maakt." },
           ]}
         />
       </Sectie>

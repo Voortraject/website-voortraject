@@ -355,7 +355,7 @@ export interface Reden {
 export const WaaromTegels = ({ redenen }: { redenen: Reden[] }) => (
   <ul className="mt-6 grid gap-3 md:mt-10 md:grid-cols-2 md:gap-5">
     {redenen.map((r) => (
-      <li key={r.t} className="hs-tegel hs-blauw-zacht grid grid-cols-[1fr_auto] items-start gap-x-3.5 p-[18px] md:p-6" data-veer>
+      <li key={r.t} className="hs-tegel hs-blauw-zacht grid grid-cols-[1fr_auto] content-start items-start gap-x-3.5 p-[18px] md:p-6" data-veer>
         <h3 className="hs-h3 self-center">{r.t}</h3>
         <Rondje Icon={r.Icon} kleur="ink" />
         <p className="hs-tekst col-span-2 mt-2 text-[15px] leading-[1.6]">{r.d}</p>
