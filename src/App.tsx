@@ -34,6 +34,7 @@ const SubsidiesStapelen = lazy(() => import("./pages/SubsidiesStapelen.tsx"));
 const SubsidieAanvragen = lazy(() => import("./pages/SubsidieAanvragen.tsx"));
 const Privacy = lazy(() => import("./pages/Privacy.tsx"));
 const Cookie = lazy(() => import("./pages/Cookie.tsx"));
+const AlgemeneVoorwaarden = lazy(() => import("./pages/AlgemeneVoorwaarden.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 
@@ -88,6 +89,7 @@ const App = () => (
               <Route path="/subsidies/aanvragen" element={<SubsidieAanvragen />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/cookieverklaring" element={<Cookie />} />
+              <Route path="/algemene-voorwaarden" element={<AlgemeneVoorwaarden />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>

@@ -54,6 +54,8 @@ const entries: SitemapEntry[] = [
   { path: "/contact", lastmod: "2026-08-07" },
   { path: "/privacy", lastmod: "2026-07-14" },
   { path: "/cookieverklaring", lastmod: "2026-06-10" },
+  // 2026-12-01: nieuw, de algemene voorwaarden van Voortraject (geldig vanaf 1 december 2026).
+  { path: "/algemene-voorwaarden", lastmod: "2026-12-01" },
 ];
 
 function generateSitemap(entries: SitemapEntry[]) {

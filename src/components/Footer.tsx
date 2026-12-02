@@ -111,6 +111,12 @@ export const Footer = ({ cta }: { cta?: ReactNode }) => (
               Cookieverklaring
             </a>
             <a
+              href="/algemene-voorwaarden"
+              className="text-sm text-primary-foreground/80 transition-colors hover:text-accent"
+            >
+              Algemene voorwaarden
+            </a>
+            <a
               href="javascript:openAxeptioCookies()"
               className="text-sm text-primary-foreground/80 transition-colors hover:text-accent"
             >
