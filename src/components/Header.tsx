@@ -56,7 +56,18 @@ const links: { href: string; label: string; dropdown?: typeof subsidiesItems }[]
 ];
 
 
-const MobileMenu = ({ onClose }: { onClose: () => void }) => {
+/**
+ * De oker knop van de header. Standaard de subsidiecheck, de hoofdroute van de
+ * site; een pagina met een ander doel geeft een eigen knop mee (de pagina
+ * Subsidie laten aanvragen: "Start je aanvraag"), zodat er bovenin en op de
+ * pagina niet twee oker knoppen naar verschillende plekken wijzen.
+ */
+export interface KopKnop {
+  href: string;
+  label: string;
+}
+
+const MobileMenu = ({ onClose, cta }: { onClose: () => void; cta?: KopKnop }) => {
   const [openSection, setOpenSection] = useState<string | null>(null);
 
   // Sluiten ná de huidige event-lus, en alleen bij een klik op een link.
@@ -181,12 +192,12 @@ const MobileMenu = ({ onClose }: { onClose: () => void }) => {
             )
           )}
           <a
-            href="/subsidiecheck"
+            href={cta?.href ?? "/subsidiecheck"}
             onClick={sluitNaKlik}
             className="hs-knop hs-knop-oker mt-7 w-full"
           >
-            <Search size={18} strokeWidth={2.2} aria-hidden="true" />
-            Check jouw subsidies
+            {!cta && <Search size={18} strokeWidth={2.2} aria-hidden="true" />}
+            {cta?.label ?? "Check jouw subsidies"}
           </a>
         </nav>
       </div>
@@ -232,9 +243,11 @@ interface HeaderProps {
    * Alleen pagina's met een eigen oker knop in de hero geven dit mee.
    */
   ctaNaElement?: string;
+  /** Een eigen oker knop in plaats van "Check jouw subsidies" (zie KopKnop). */
+  cta?: KopKnop;
 }
 
-export const Header = ({ compact = false, ctaNaElement }: HeaderProps) => {
+export const Header = ({ compact = false, ctaNaElement, cta }: HeaderProps) => {
   const [open, setOpen] = useState(false);
   const ctaVerborgen = useVerborgenZolangInBeeld(ctaNaElement);
 
@@ -360,15 +373,15 @@ export const Header = ({ compact = false, ctaNaElement }: HeaderProps) => {
         <div className="hidden lg:flex items-center gap-3 shrink-0">
           {/* Hoofd-CTA van de site: de subsidiecheck, gelijk aan de hero. */}
           <a
-            href="/subsidiecheck"
-            aria-label="Check jouw subsidies"
+            href={cta?.href ?? "/subsidiecheck"}
+            aria-label={cta?.label ?? "Check jouw subsidies"}
             aria-hidden={ctaVerborgen || undefined}
             tabIndex={ctaVerborgen ? -1 : undefined}
             data-verborgen={ctaVerborgen}
             className="hs-knop hs-knop-oker hs-kop-cta min-h-[48px] px-6 text-[15px]"
           >
-            <Search size={16} strokeWidth={2.2} aria-hidden="true" />
-            Check jouw subsidies
+            {!cta && <Search size={16} strokeWidth={2.2} aria-hidden="true" />}
+            {cta?.label ?? "Check jouw subsidies"}
           </a>
         </div>
 
@@ -383,7 +396,7 @@ export const Header = ({ compact = false, ctaNaElement }: HeaderProps) => {
         </button>
       </div>
 
-      {open && <MobileMenu onClose={() => setOpen(false)} />}
+      {open && <MobileMenu onClose={() => setOpen(false)} cta={cta} />}
       </header>
     </>
   );
