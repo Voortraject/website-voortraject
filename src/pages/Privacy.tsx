@@ -106,6 +106,7 @@ Wilt u niet dat uw gesprek wordt opgenomen, dan kunt u daartegen bezwaar maken (
 • De administratieve en financiële afhandeling van onze dienstverlening. Grondslag: uitvoering van de overeenkomst en wettelijke verplichting.
 • Het voldoen aan wettelijke verplichtingen, waaronder de fiscale bewaarplicht. Grondslag: wettelijke verplichting.
 • Het onderhouden van contact en het verbeteren van onze dienstverlening. Grondslag: gerechtvaardigd belang.
+• Het vragen en delen van een beoordeling van de uitvoerder, om de kwaliteit te bewaken. Grondslag: gerechtvaardigd belang.
 • Het opnemen van telefoongesprekken voor kwaliteitsbewaking en opleiding, het vastleggen van gemaakte afspraken en de afhandeling van klachten. Grondslag: gerechtvaardigd belang (zie paragraaf 6).
 • Het benaderen van uitvoerders en relaties met informatie over onze dienstverlening. Grondslag: gerechtvaardigd belang; waar wettelijk vereist vragen wij uw toestemming.
 • Het beheren en beveiligen van onze website. Grondslag: gerechtvaardigd belang.
@@ -122,7 +123,9 @@ Rijksdienst voor Ondernemend Nederland (RVO). Voor het indienen van een ISDE-aan
 
 Verwerkers. Voor onze dienstverlening maken wij gebruik van ICT-leveranciers die in onze opdracht persoonsgegevens verwerken, waaronder leveranciers van onze database, hosting, e-mail, automatisering, telefonie, boekhouding, digitaal ondertekenen, websiteanalyse en cookiebeheer. Met deze partijen sluiten wij verwerkersovereenkomsten conform artikel 28 AVG.
 
-WhatsApp. Wij kunnen u via WhatsApp berichten sturen over uw aanvraag en uw offertes, bijvoorbeeld met een link waarmee u uw offerte kunt bekijken. Daarvoor delen wij uw naam en telefoonnummer met WhatsApp Ireland Ltd. (onderdeel van Meta), die deze gegevens als verwerker in onze opdracht verwerkt. Wilt u geen WhatsApp-berichten meer van ons ontvangen? Stuur dan STOP als antwoord op een van onze berichten.
+WhatsApp. Wij kunnen u via WhatsApp berichten sturen over uw aanvraag, uw offertes en uw tevredenheid, bijvoorbeeld met een link waarmee u uw offerte kunt bekijken. Daarvoor delen wij uw naam en telefoonnummer met WhatsApp Ireland Ltd. (onderdeel van Meta), die deze gegevens als verwerker in onze opdracht verwerkt. Wilt u geen WhatsApp-berichten meer van ons ontvangen? Stuur dan STOP als antwoord op een van onze berichten.
+
+Beoordeling van de uitvoerder. Na de uitvoering vragen wij u via WhatsApp om een beoordeling van de uitvoerder. Die beoordeling, dus uw cijfer, uw antwoorden en uw naam, delen wij met die uitvoerder, om de kwaliteit van het werk te bewaken.
 
 Om onze formulieren te beschermen tegen spam en bots gebruiken wij Cloudflare Turnstile. In de [Turnstile Privacy Addendum](https://www.cloudflare.com/turnstile-privacy-policy/) leest u hoe Cloudflare daarbij met uw gegevens omgaat.
 
@@ -208,7 +211,7 @@ const Privacy = () => {
               Privacyverklaring Voortraject
             </h1>
             <p className="hs-tekst mt-2 mb-8 text-[15px] italic md:mb-10">
-              Versie 30 november 2026
+              Versie 4 december 2026
             </p>
 
             {sections.map((section) => (
