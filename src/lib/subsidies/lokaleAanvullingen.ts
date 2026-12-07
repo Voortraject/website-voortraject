@@ -17,12 +17,16 @@
 // met "je" in plaats van "u" zoals op de rest van de site. Geen eigen
 // rekenvoorbeelden of percentages: geld- en subsidieregels zijn van Voortraject.
 //
-// AANPASSEN: wijzig dit bestand, draai `node scripts/kopieer-gebiedscorrecties.mjs`
-// (maakt ook deze kopie voor de function), dan `bun run test`, en deploy de
+// De regelingen zelf staan deels hier (Oldambt Verwarmt, koopwoningen Eemsdelta)
+// en deels in aanvullingenGemeenten.ts; nieuwe komen daar.
+//
+// AANPASSEN: wijzig een van beide bestanden, draai `node scripts/kopieer-gebiedscorrecties.mjs`
+// (maakt ook de kopieën voor de function), dan `bun run test`, en deploy de
 // function: `bunx supabase functions deploy subsidiecheck --project-ref lfelnfukbrxznkevnevr`.
 // Gaat Milieu Centraal de regeling zelf leveren, dan doet de regel hier vanzelf
 // niets meer (zie `bronTitelBevat`); haal hem dan weg.
 
+import { AANVULLINGEN_GEMEENTEN } from "./aanvullingenGemeenten";
 import { RESIDENT_NAAR_BEWONERTYPE } from "./energiesubsidiewijzerApi";
 import { inPostcodegebied } from "./gebiedscorrecties";
 import type { Postcodegebied } from "./postcodegebieden";
@@ -219,6 +223,7 @@ export const LOKALE_AANVULLINGEN: LokaleAanvulling[] = [
     bronTitelBevat: "Volkshuisvestingsfonds",
     waarom: EEMSDELTA_VHF_WAAROM,
   },
+  ...AANVULLINGEN_GEMEENTEN,
 ];
 
 function hoortErBij(regeling: SubsidieRegeling, invoer: AanvullingInvoer, nu: Date): boolean {

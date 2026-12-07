@@ -15,7 +15,13 @@ const HIER = dirname(fileURLToPath(import.meta.url));
 
 // energiesubsidiewijzerApi staat erbij omdat lokaleAanvullingen hem importeert;
 // de kopie had al precies deze vorm (kop + `.ts`-imports).
-for (const naam of ["postcodegebieden", "gebiedscorrecties", "lokaleAanvullingen", "energiesubsidiewijzerApi"]) {
+for (const naam of [
+  "postcodegebieden",
+  "gebiedscorrecties",
+  "lokaleAanvullingen",
+  "aanvullingenGemeenten",
+  "energiesubsidiewijzerApi",
+]) {
   const bron = readFileSync(resolve(HIER, `../src/lib/subsidies/${naam}.ts`), "utf8").replace(/\r\n/g, "\n");
   const kop =
     `// ⚠️ KOPIE — bron van waarheid is src/lib/subsidies/${naam}.ts.\n` +
