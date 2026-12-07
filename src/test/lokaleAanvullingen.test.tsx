@@ -305,8 +305,8 @@ describe("de site vult zelf ook aan", () => {
 
 describe("Deno-kopieën", () => {
   // lokaleAanvullingen importeert energiesubsidiewijzerApi, dus die kopie moet
-  // ook bij zijn. Beide maakt scripts/kopieer-gebiedscorrecties.mjs.
-  for (const naam of ["lokaleAanvullingen", "energiesubsidiewijzerApi"]) {
+  // ook bij zijn. Alle drie maakt scripts/kopieer-gebiedscorrecties.mjs.
+  for (const naam of ["lokaleAanvullingen", "aanvullingenGemeenten", "energiesubsidiewijzerApi"]) {
     it(`${naam}.ts is gelijk aan de bron`, () => {
       const lees = (pad: string) => readFileSync(resolve(__dirname, pad), "utf8").replace(/\r\n/g, "\n");
       const bron = lees(`../lib/subsidies/${naam}.ts`);
