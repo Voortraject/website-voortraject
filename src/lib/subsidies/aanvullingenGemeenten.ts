@@ -474,9 +474,9 @@ export const EEMSDELTA_VHF_VVE_GEBIED: Postcodegebied = {
 // bedrag en eigen bijdrage (art. 6), energieadvies en offertes (art. 7), minimaal
 // € 1.000 en niet achteraf (art. 8), volgorde van binnenkomst (art. 12). Geen
 // einddatum: de regeling noemt er geen.
-// De labeleis staat op de gemeentepagina en als doel in art. 3, niet bij de
-// weigeringsgronden (art. 8). Bij koopwoningen liet Voortraject hem weg (besluit
-// 2026-11-25); voor VvE's is dat nog niet besloten, dus hier staat hij er wel.
+// Geen labeleis op de kaart (besluit Voortraject 2026-12-07, net als bij
+// koopwoningen): "3 stappen of minstens label B" staat op de gemeentepagina en als
+// doel in art. 3, maar niet bij de weigeringsgronden (art. 8).
 export const EEMSDELTA_VHF_VVE: SubsidieRegeling = {
   id: "eemsdelta-volkshuisvestingsfonds-vve",
   titel: "Volkshuisvestingsfonds Eemsdelta: verduurzamen VvE",
@@ -492,7 +492,7 @@ export const EEMSDELTA_VHF_VVE: SubsidieRegeling = {
   alleenAls:
     "het complex vóór 1991 is gebouwd, minimaal 4 woningen heeft, niet voor sloop-nieuwbouw is aangewezen en minimaal 1 eigenaar er sinds 1 januari 2022 woont",
   voorWie: "VvE's in Appingedam Centrum (9901), Delfzijl Noord (9933), Delfzijl West en Centrum (9934) en Farmsum (9936).",
-  belangrijksteVoorwaarde: `De ledenvergadering stemt in met de aanvraag, en je vraagt aan vóór de werkzaamheden starten. Volgens de gemeente verbetert het energielabel met minimaal 3 stappen of wordt het minstens label B. ${VOLGORDE}`,
+  belangrijksteVoorwaarde: `De ledenvergadering stemt in met de aanvraag, en je vraagt aan vóór de werkzaamheden starten, met een energieadvies en offertes. ${VOLGORDE}`,
   bronUrl: "https://www.eemsdelta.nl/subsidie-volkshuisvestingsfonds-voor-verenigingen-van-eigenaren",
   maatregelen: ["isolatie", "ventilatie"],
   doelgroepen: ["vve"],

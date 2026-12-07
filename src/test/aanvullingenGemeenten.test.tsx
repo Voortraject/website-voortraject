@@ -191,6 +191,10 @@ describe("de teksten", () => {
     expect(WESTERWOLDE_WONINGVERBETERING.omschrijving).toMatch(/Niet voor verduurzaming, zoals isolatie/);
   });
 
+  it("VvE's Eemsdelta: geen labeleis (besluit Voortraject 2026-12-07)", () => {
+    expect(JSON.stringify(KAARTEN.find((r) => r.id === VVE))).not.toMatch(/label/i);
+  });
+
   it("Hoogezand toont alleen het bedrag uit het fonds, niet dat van ISDE en Nij Begun", () => {
     expect(HOOGEZAND_VHF.bedragIndicatie).toBe("tot € 7.500");
     expect(JSON.stringify(HOOGEZAND_VHF)).not.toMatch(/20\.000|40\.000/);
