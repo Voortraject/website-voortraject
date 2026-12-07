@@ -100,6 +100,7 @@ import {
   VENSTER_PER_ADRES_MS,
   type MailRegeling,
 } from "./beveiliging.ts";
+import { mailAanhef } from "./aanhef.ts";
 import { afmeldKoppen, haalAfmeldlinks, type AfmeldClient } from "./afmelden.ts";
 import { bepaalBericht, bepaalHulpvragen, verwerkBericht, type BerichtClient } from "./bericht.ts";
 import { insertLead } from "./leadInsert.ts";
@@ -601,21 +602,10 @@ Deno.serve(async (req: Request) => {
   } else if (legacyNaam.length < 2 || legacyNaam.length > 100 || !NAME_RE.test(legacyNaam)) {
     return json({ error: "Vul een geldige naam in." }, 400);
   }
-  // Mail-aanhef (weergave; de database houdt de invoer zoals getypt):
-  //   met voornaam    → "Hallo Jan" (informele je-toon van de subsidiecheck)
-  //   zonder voornaam → "Beste heer/mevrouw Van der Berg" (geslacht wordt niet
-  //     uitgevraagd, dus de gecombineerde nette vorm; tussenvoegsel krijgt een
-  //     hoofdletter omdat er geen voornaam voor staat: "meneer De Vries")
-  //   legacy (één naamveld) → "Hallo {naam}" zoals voorheen
-  const capEerste = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-  let aanhef: string;
-  if (achternaam) {
-    aanhef = voornaam
-      ? `Hallo ${capEerste(voornaam)}`
-      : `Beste heer/mevrouw ${[tussenvoegsel ? capEerste(tussenvoegsel) : "", capEerste(achternaam)].filter(Boolean).join(" ")}`;
-  } else {
-    aanhef = `Hallo ${legacyNaam}`;
-  }
+  // Mail-aanhef (weergave; de database houdt de invoer zoals getypt): "Hallo Jan", en
+  // bij voorletters of zonder voornaam "Hallo" (aanhef.ts). Alleen een hierboven
+  // gecontroleerde naam mag de mail in: `naam` telt dus niet mee naast een achternaam.
+  const aanhef = mailAanhef({ voornaam, naam: achternaam ? null : legacyNaam });
 
   const email = (payload.email ?? "").trim();
   if (!emailSyntaxGeldig(email)) {

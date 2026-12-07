@@ -279,7 +279,7 @@ const opsomming = (delen: string[]) =>
   delen.length <= 1 ? (delen[0] ?? "") : `${delen.slice(0, -1).join(", ")} en ${delen[delen.length - 1]}`;
 
 type MailOpties = {
-  /** Volledige aanhefregel zonder komma, bijv. "Hallo Jan" of "Beste heer/mevrouw De Vries". */
+  /** Volledige aanhefregel zonder komma, "Hallo Jan" of "Hallo" (aanhef.ts). */
   aanhef: string;
   adresregel: string;
   /**
