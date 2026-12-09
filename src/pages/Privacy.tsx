@@ -121,7 +121,7 @@ Samenwerkingsverband Noord-Nederland (SNN). Voor het indienen van een subsidieaa
 
 Rijksdienst voor Ondernemend Nederland (RVO). Voor het indienen van een ISDE-aanvraag verstrekken wij de daarvoor benodigde gegevens aan de RVO, waaronder uw BSN, uw bankrekeningnummer (IBAN) en uw geboortedatum (zie paragraaf 5).
 
-Verwerkers. Voor onze dienstverlening maken wij gebruik van ICT-leveranciers die in onze opdracht persoonsgegevens verwerken, waaronder leveranciers van onze database, hosting, e-mail, automatisering, telefonie, boekhouding, digitaal ondertekenen, websiteanalyse en cookiebeheer. Met deze partijen sluiten wij verwerkersovereenkomsten conform artikel 28 AVG.
+Verwerkers. Voor onze dienstverlening maken wij gebruik van ICT-leveranciers die in onze opdracht persoonsgegevens verwerken, waaronder leveranciers van onze database, hosting, e-mail, automatisering, telefonie, boekhouding, digitaal ondertekenen, websiteanalyse, AI-ondersteuning en cookiebeheer. Met deze partijen sluiten wij verwerkersovereenkomsten conform artikel 28 AVG.
 
 WhatsApp. Wij kunnen u via WhatsApp berichten sturen over uw aanvraag, uw offertes en uw tevredenheid, bijvoorbeeld met een link waarmee u uw offerte kunt bekijken. Daarvoor delen wij uw naam en telefoonnummer met WhatsApp Ireland Ltd. (onderdeel van Meta), die deze gegevens als verwerker in onze opdracht verwerkt. Wilt u geen WhatsApp-berichten meer van ons ontvangen? Stuur dan STOP als antwoord op een van onze berichten.
 
@@ -141,7 +141,7 @@ Wij verstrekken uw persoonsgegevens niet aan derden voor hun eigen commerciële 
     title: "9. Doorgifte buiten de Europese Economische Ruimte (EER)",
     content: `Wij verwerken uw gegevens bij voorkeur binnen de EER. Onze database en een deel van onze systemen zijn in de EER ondergebracht.
 
-Voor websiteanalyse, e-mail en de beveiliging van onze formulieren maken wij gebruik van diensten van Amerikaanse partijen (waaronder Google, Microsoft en Cloudflare). Hierbij kunnen persoonsgegevens naar de Verenigde Staten worden doorgegeven. Dat geldt ook voor de gegevens die Meta via de Meta-pixel ontvangt. Deze doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en/of de standaardcontractbepalingen van de Europese Commissie, met inachtneming van hoofdstuk V AVG en passende waarborgen.`,
+Voor websiteanalyse, e-mail, AI-ondersteuning en de beveiliging van onze formulieren maken wij gebruik van diensten van Amerikaanse partijen (waaronder Google, Microsoft, Cloudflare en Anthropic). Hierbij kunnen persoonsgegevens naar de Verenigde Staten worden doorgegeven. Dat geldt ook voor de gegevens die Meta via de Meta-pixel ontvangt. Deze doorgifte vindt plaats op basis van het EU-VS Data Privacy Framework en/of de standaardcontractbepalingen van de Europese Commissie, met inachtneming van hoofdstuk V AVG en passende waarborgen.`,
   },
   {
     title: "10. Hoe lang bewaren wij uw gegevens?",
@@ -211,7 +211,7 @@ const Privacy = () => {
               Privacyverklaring Voortraject
             </h1>
             <p className="hs-tekst mt-2 mb-8 text-[15px] italic md:mb-10">
-              Versie 4 december 2026
+              Versie 10 december 2026
             </p>
 
             {sections.map((section) => (

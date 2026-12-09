@@ -23,9 +23,14 @@ describe("privacyverklaring", () => {
     );
   });
 
-  it("noemt Cloudflare bij de doorgifte buiten de EER, naast Google en Microsoft", () => {
+  it("noemt Cloudflare en Anthropic bij de doorgifte buiten de EER, naast Google en Microsoft", () => {
     const { container } = render(<Privacy />);
-    expect(container.textContent).toContain("(waaronder Google, Microsoft en Cloudflare)");
+    expect(container.textContent).toContain("(waaronder Google, Microsoft, Cloudflare en Anthropic)");
+  });
+
+  it("noemt AI-ondersteuning bij de verwerkers (conceptberichten in het CRM)", () => {
+    const { container } = render(<Privacy />);
+    expect(container.textContent).toContain("websiteanalyse, AI-ondersteuning en cookiebeheer");
   });
 
   it("zegt dat de e-mailcontrole alleen het domein naar Cloudflare stuurt (src/lib/email.ts, DOH_URL)", () => {
