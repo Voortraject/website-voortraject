@@ -1,5 +1,5 @@
 import boomHero from "@/assets/kerst/kerstboom-hero.webp";
-import boomKlein from "@/assets/kerst/kerstboom-klein.webp";
+import boomRand from "@/assets/kerst/kerstboom-rand.webp";
 import muts from "@/assets/kerst/kerstmuts.webp";
 import slinger from "@/assets/kerst/kerstslinger.webp";
 import { isKerst } from "@/config/kerst";
@@ -54,14 +54,16 @@ export const KerstboomHero = () =>
   ) : null;
 
 /**
- * Boompjes die op de bovenrand van de footer staan, links en rechts van de
- * subsidiecheck. `breed`: de inhoud neemt de hele kolom in (het resultaat), dan
- * staan ze er alleen als er naast die kolom echt plek is.
+ * Kerstbomen die vanaf de zijkanten de subsidiecheck in komen, half buiten beeld en
+ * met hun voet achter de footer. Het beeld is een foto tegen een witte muur; met
+ * `mix-blend-mode: multiply` valt het wit weg en blijft de zachte schaduw staan, dus
+ * er is geen uitgeknipte rand. `breed`: de inhoud neemt de hele kolom in (het
+ * resultaat), dan staan ze er alleen als er naast die kolom echt plek is.
  */
 export const Kerstboompjes = ({ breed = false }: { breed?: boolean }) =>
   isKerst() ? (
     <div className="kerst-boompjes" data-breed={breed} aria-hidden="true">
-      <img src={boomKlein} alt="" draggable={false} loading="lazy" className="kerst-boompje kerst-boompje-links" />
-      <img src={boomKlein} alt="" draggable={false} loading="lazy" className="kerst-boompje kerst-boompje-rechts" />
+      <img src={boomRand} alt="" draggable={false} loading="lazy" className="kerst-boompje kerst-boompje-links" />
+      <img src={boomRand} alt="" draggable={false} loading="lazy" className="kerst-boompje kerst-boompje-rechts" />
     </div>
   ) : null;

@@ -43,20 +43,20 @@
 }
 /* Het beeld is twee bogen breed (de tweede gespiegeld), dus het herhaalt naadloos. */
 .kerst-slinger {
-  --boog: 420px;
+  --boog: 380px;
   position: absolute;
   inset: 0 0 auto;
   height: 80px;
   background-repeat: repeat-x;
-  background-position: center -3px;
+  background-position: center -4px;
   background-size: calc(var(--boog) * 2) auto;
-  filter: drop-shadow(0 4px 6px hsl(var(--primary) / 0.18));
+  filter: drop-shadow(0 3px 5px hsl(var(--primary) / 0.14));
 }
 @media (min-width: 768px) {
   .kerst-slinger {
-    --boog: 560px;
+    --boog: 520px;
     height: 106px;
-    background-position: center -4px;
+    background-position: center -8px;
   }
 }
 
@@ -77,50 +77,55 @@
   }
 }
 
-/* ---- Boompjes op de rand van de footer ---- */
+/* ---- Bomen langs de zijkanten van de subsidiecheck ---- */
+/* Geen z-index hier: dan zou het een eigen laag worden en mengt multiply niet
+   meer met de paginakleur. */
 .kerst-boompjes {
   position: absolute;
   inset: auto 0 0;
   height: 0;
 }
+/* De voet zakt achter de footer, ook achter diens ronde hoek. */
 .kerst-boompje {
   position: absolute;
-  bottom: -4px;
+  bottom: -52px;
   width: auto;
   max-width: none;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(180deg, transparent, black 12%);
+          mask-image: linear-gradient(180deg, transparent, black 12%);
 }
-/* Telefoon: één klein boompje in de lege ruimte boven de footer. */
+/* Telefoon: alleen de rechterboom, klein in de lege ruimte boven de footer. */
 .kerst-boompje-links {
   display: none;
 }
 .kerst-boompje-rechts {
-  right: 34px;
-  height: 92px;
+  right: 0;
+  height: 190px;
 }
 .kerst-boompjes[data-breed="true"] .kerst-boompje {
   display: none;
 }
+@media (min-width: 1024px) {
+  .kerst-boompje-rechts {
+    height: 400px;
+  }
+}
 @media (min-width: 1200px) {
+  .kerst-boompje-rechts {
+    height: 600px;
+  }
+  /* Links verder weg: kleiner, meer buiten beeld en onscherper. */
   .kerst-boompje-links {
     display: block;
-    left: max(56px, calc(50vw - 660px));
-    height: 280px;
-  }
-  .kerst-boompje-rechts {
-    right: max(64px, calc(50vw - 620px));
-    height: 200px;
+    left: -36px;
+    height: 440px;
+    transform: scaleX(-1);
+    filter: blur(1.5px);
   }
 }
 @media (min-width: 1600px) {
   .kerst-boompjes[data-breed="true"] .kerst-boompje {
     display: block;
-  }
-  .kerst-boompjes[data-breed="true"] .kerst-boompje-links {
-    left: 60px;
-    height: 250px;
-  }
-  .kerst-boompjes[data-breed="true"] .kerst-boompje-rechts {
-    right: 60px;
-    height: 200px;
   }
 }
