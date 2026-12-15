@@ -1,4 +1,4 @@
-import boomGroot from "@/assets/kerst/kerstboom.webp";
+import boomHero from "@/assets/kerst/kerstboom-hero.webp";
 import boomKlein from "@/assets/kerst/kerstboom-klein.webp";
 import muts from "@/assets/kerst/kerstmuts.webp";
 import slinger from "@/assets/kerst/kerstslinger.webp";
@@ -32,11 +32,18 @@ export const Kerstslinger = () =>
     </div>
   ) : null;
 
-/** De grote boom rechts in de hero van de homepagina (alleen op een breed scherm). */
+/**
+ * De kerstboom in de herofoto. Geen los plaatje maar een strook over de rechterkant
+ * van de foto (hero-adviesgesprek.webp, bewerkt met AI), op exact hetzelfde kader en
+ * met een zachte overgang op de raamstijl; links daarvan is het beeld doorzichtig.
+ * Moet dus dezelfde uitsnede hebben als de foto in Hero.tsx (object-position) en
+ * onder het donkere verloop liggen. Nieuwe herofoto = nieuwe strook. Niet op de
+ * telefoon: die gebruikt een uitsnede waar deze kant van de foto niet op staat.
+ */
 export const KerstboomHero = () =>
   isKerst() ? (
     <img
-      src={boomGroot}
+      src={boomHero}
       alt=""
       aria-hidden="true"
       draggable={false}

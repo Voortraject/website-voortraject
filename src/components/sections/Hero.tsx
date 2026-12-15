@@ -44,10 +44,10 @@ export const Hero = () => {
           style={{ objectPosition: "center 28%" }}
         />
       </picture>
+      <KerstboomHero />
       {/* Inktblauw verloop over de foto: op de telefoon donker onderaan (daar
           staat de tekst), op desktop donker aan de linkerkant. */}
       <div className="home-hero-waas absolute inset-0" aria-hidden="true" />
-      <KerstboomHero />
 
       {/* pb houdt rekening met de logotegel, die over de onderrand schuift. Op de
           telefoon ruimer (116 px): zonder de glasknop zakt de inhoud anders te
