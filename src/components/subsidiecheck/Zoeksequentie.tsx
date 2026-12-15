@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Check } from "lucide-react";
 
 import { Blaadje } from "@/components/Blaadje";
+import { Kerstmuts } from "@/components/Kerst";
 import { laatsteBron, useZoekVulling } from "@/hooks/useLaadsequentie";
 
 // Presentatie van de zoekstap. De timing zit in useLaadsequentie
@@ -63,10 +64,11 @@ export const ZoekKaart = ({ adresRegel, gemeente, provincie, fase, klaar }: Zoek
 
   return (
     <div
-      className="instap-tegel instap-in mx-auto max-w-[620px] rounded-[24px] px-[26px] pb-7 pt-[30px] text-center shadow-instap-tegel"
+      className="instap-tegel instap-in relative mx-auto max-w-[620px] rounded-[24px] px-[26px] pb-7 pt-[30px] text-center shadow-instap-tegel"
       style={{ ["--i" as string]: 2 }}
       aria-busy="true"
     >
+      <Kerstmuts />
       <p className="text-[15px] leading-relaxed text-instap-zacht">
         We zoeken de regelingen voor <strong className="whitespace-nowrap font-semibold text-primary">{adresRegel}</strong>
       </p>

@@ -1,0 +1,127 @@
+/* Kerstaankleding (src/components/Kerst.tsx). Alles is absoluut geplaatst en
+   vangt geen klikken, zodat de opmaak van de pagina zelf niet verandert. */
+.kerst-muts,
+.kerst-slinger-plek,
+.kerst-boom-hero,
+.kerst-boompjes {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---- Muts: de bontrand ligt schuin over de hoek ---- */
+.kerst-muts {
+  position: absolute;
+  z-index: 2;
+  height: auto;
+  max-width: none;
+  filter: drop-shadow(0 3px 5px hsl(var(--primary) / 0.22));
+}
+.kerst-muts-tegel {
+  width: 54px;
+  left: -16px;
+  top: -26px;
+}
+.kerst-muts-logo {
+  width: 38px;
+  left: -8px;
+  top: -13px;
+}
+@media (min-width: 640px) {
+  .kerst-muts-tegel {
+    width: 92px;
+    left: -31px;
+    top: -48px;
+  }
+}
+
+/* ---- Slinger ---- */
+/* Hoogte 0 in de stroom: schuift niets op en scrollt mee weg onder de sticky header. */
+.kerst-slinger-plek {
+  position: relative;
+  z-index: 40;
+  height: 0;
+}
+/* Het beeld is twee bogen breed (de tweede gespiegeld), dus het herhaalt naadloos. */
+.kerst-slinger {
+  --boog: 340px;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 76px;
+  background-repeat: repeat-x;
+  background-position: center -30px;
+  background-size: calc(var(--boog) * 2) auto;
+  filter: drop-shadow(0 4px 6px hsl(var(--primary) / 0.18));
+}
+@media (min-width: 768px) {
+  .kerst-slinger {
+    --boog: 440px;
+    height: 100px;
+    background-position: center -40px;
+  }
+}
+
+/* ---- Boom in de hero ---- */
+.kerst-boom-hero {
+  display: none;
+}
+/* Pas vanaf 1200 px: daaronder loopt de herotekst tot aan de boom. */
+@media (min-width: 1200px) {
+  .kerst-boom-hero {
+    display: block;
+    position: absolute;
+    right: 2.5vw;
+    bottom: 0;
+    width: auto;
+    height: min(76%, 34vw);
+    /* Iets gedempt, zodat hij in het licht van de foto staat. */
+    filter: brightness(0.92) drop-shadow(0 18px 30px hsl(0 0% 0% / 0.35));
+  }
+}
+
+/* ---- Boompjes op de rand van de footer ---- */
+.kerst-boompjes {
+  position: absolute;
+  inset: auto 0 0;
+  height: 0;
+}
+.kerst-boompje {
+  position: absolute;
+  bottom: -4px;
+  width: auto;
+  max-width: none;
+}
+/* Telefoon: één klein boompje in de lege ruimte boven de footer. */
+.kerst-boompje-links {
+  display: none;
+}
+.kerst-boompje-rechts {
+  right: 34px;
+  height: 92px;
+}
+.kerst-boompjes[data-breed="true"] .kerst-boompje {
+  display: none;
+}
+@media (min-width: 1200px) {
+  .kerst-boompje-links {
+    display: block;
+    left: max(56px, calc(50vw - 660px));
+    height: 280px;
+  }
+  .kerst-boompje-rechts {
+    right: max(64px, calc(50vw - 620px));
+    height: 200px;
+  }
+}
+@media (min-width: 1600px) {
+  .kerst-boompjes[data-breed="true"] .kerst-boompje {
+    display: block;
+  }
+  .kerst-boompjes[data-breed="true"] .kerst-boompje-links {
+    left: 60px;
+    height: 250px;
+  }
+  .kerst-boompjes[data-breed="true"] .kerst-boompje-rechts {
+    right: 60px;
+    height: 200px;
+  }
+}

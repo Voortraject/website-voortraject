@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { Menu, X, ChevronDown, LayoutGrid, Search, ArrowRight } from "lucide-react";
+import { Kerstmuts, Kerstslinger } from "@/components/Kerst";
 import logoVoortrajectBlauw from "@/assets/logo-voortraject-blauw.png";
 import logoVoortrajectWit from "@/assets/logo-voortraject.png";
+import { isKerst } from "@/config/kerst";
 
 const pillShadow = {
   boxShadow:
@@ -9,7 +11,8 @@ const pillShadow = {
 };
 
 // Premium "frosted glass" surface used across the header pills.
-const glassPill = "bg-white/70 backdrop-blur-xl";
+// Met kerst hangt de slinger erachter: dan dekken ze meer, anders kleurt het wit groen.
+const glassPill = isKerst() ? "bg-white/90 backdrop-blur-xl" : "bg-white/70 backdrop-blur-xl";
 
 // Dropdown panels hang over a busier/darker part of the hero than the slim header
 // bar (and, being nested inside the nav's own backdrop-filter, blur weaker), so they
@@ -262,15 +265,16 @@ export const Header = ({ compact = false, ctaNaElement, cta }: HeaderProps) => {
     return (
       <>
         <div aria-hidden className="bg-primary" style={{ height: "env(safe-area-inset-top)" }} />
-        <header className="sticky top-[env(safe-area-inset-top)] z-50">
+        <Kerstslinger />
+      <header className="sticky top-[env(safe-area-inset-top)] z-50">
           <div className="container-content flex items-center h-20">
             <a
               href="/"
-              className={`shrink-0 inline-flex items-center ${glassPill} rounded-full px-5 py-2.5 hover:bg-white/80 transition-colors`}
+              className={`relative shrink-0 inline-flex items-center ${glassPill} rounded-full px-5 py-2.5 hover:bg-white/80 transition-colors`}
               style={pillShadow}
               aria-label="Voortraject home"
             >
-              <img src={logoVoortrajectBlauw} alt="Voortraject" className="h-8 w-auto" />
+              <Kerstmuts maat="logo" /><img src={logoVoortrajectBlauw} alt="Voortraject" className="h-8 w-auto" />
             </a>
           </div>
         </header>
@@ -289,15 +293,16 @@ export const Header = ({ compact = false, ctaNaElement, cta }: HeaderProps) => {
           header plakt daarom net onder de statusbalk (top = safe-area-inset-top)
           i.p.v. bovenaan. Hoogte 0 zonder safe-area ⇒ geen effect op desktop. */}
       <div aria-hidden className="bg-primary" style={{ height: "env(safe-area-inset-top)" }} />
+      <Kerstslinger />
       <header className="sticky top-[env(safe-area-inset-top)] z-50">
       <div className="container-content flex items-center justify-between gap-3 h-20">
         <a
           href="/"
-          className={`shrink-0 inline-flex items-center ${glassPill} rounded-full px-5 py-2.5 hover:bg-white/80 transition-colors`}
+          className={`relative shrink-0 inline-flex items-center ${glassPill} rounded-full px-5 py-2.5 hover:bg-white/80 transition-colors`}
           style={pillShadow}
           aria-label="Voortraject home"
         >
-          <img src={logoVoortrajectBlauw} alt="Voortraject" className="h-8 w-auto" />
+          <Kerstmuts maat="logo" /><img src={logoVoortrajectBlauw} alt="Voortraject" className="h-8 w-auto" />
         </a>
 
         <nav

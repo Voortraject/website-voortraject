@@ -2,6 +2,7 @@ import { FormEvent, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 
+import { Kerstmuts } from "@/components/Kerst";
 import { metAdres } from "@/components/subsidiecheck/checkStaat";
 import { SUBSIDIECHECK_BELOFTES } from "@/config/beloftes";
 import { herkomstUitParams } from "@/lib/herkomst";
@@ -102,7 +103,8 @@ export const SubsidiecheckCta = () => {
         {/* Dezelfde instaptegel als stap 1 van de tool: zacht blauw verloop naar
             wit, schaduw in plaats van rand, witte verzonken velden. */}
         <form onSubmit={handleSubmit} noValidate className="mx-auto mt-6 max-w-[680px] sm:mt-8">
-          <div className="hs-tegel hs-blauw-zacht p-[18px] sm:p-[26px]">
+          <div className="hs-tegel hs-blauw-zacht relative p-[18px] sm:p-[26px]">
+            <Kerstmuts />
             {/* Op de telefoon de drie velden op één rij en de knop eronder, op
                 desktop velden en knop samen op één rij. */}
             <div className="grid grid-cols-[1.15fr_0.95fr_0.95fr] gap-2 md:grid-cols-[1.2fr_0.85fr_0.85fr_auto] md:gap-2.5">

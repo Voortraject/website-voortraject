@@ -4,6 +4,7 @@ import { Loader2 } from "lucide-react";
 
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { Kerstboompjes } from "@/components/Kerst";
 import { Seo } from "@/components/Seo";
 import { Binnenkort } from "@/components/subsidiecheck/Binnenkort";
 import {
@@ -351,8 +352,9 @@ const SubsidiecheckLive = () => {
       <main className="flex-1">
         {/* Compact verticaal ritme: de hele stap moet op één laptopscherm
             passen, inclusief de knop onderaan. */}
-        <section className="pt-4 pb-28 md:pt-6 md:pb-24">
-          <div className="container-content">
+        <section className="relative pt-4 pb-28 md:pt-6 md:pb-24">
+          <Kerstboompjes breed={stap === RESULTAAT_STAP} />
+          <div className="container-content relative">
             {/* Stap 1 blijft smal (focus op de invoer); het resultaat krijgt de
                 ruimte zodat groepen naast elkaar kunnen staan. De interesses
                 staan standaard ingeklapt, dus stap 1 kan compacter dan voorheen. */}

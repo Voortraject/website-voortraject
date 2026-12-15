@@ -2,6 +2,7 @@ import { Check, Search } from "lucide-react";
 
 import { CtaButton } from "@/components/CtaButton";
 import { GoogleG } from "@/components/GoogleG";
+import { KerstboomHero } from "@/components/Kerst";
 import { Sterren } from "@/components/Sterren";
 import { useGoogleReviews } from "@/hooks/useGoogleReviews";
 import { GOOGLE_REVIEWS_URL } from "@/lib/reviews";
@@ -46,6 +47,7 @@ export const Hero = () => {
       {/* Inktblauw verloop over de foto: op de telefoon donker onderaan (daar
           staat de tekst), op desktop donker aan de linkerkant. */}
       <div className="home-hero-waas absolute inset-0" aria-hidden="true" />
+      <KerstboomHero />
 
       {/* pb houdt rekening met de logotegel, die over de onderrand schuift. Op de
           telefoon ruimer (116 px): zonder de glasknop zakt de inhoud anders te
