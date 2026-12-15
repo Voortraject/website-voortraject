@@ -3,6 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Check, FileCheck, HardHat, ListChecks, Loader2 } from "lucide-react";
 
 import { EmailHint } from "@/components/EmailHint";
+import { Kerstmuts } from "@/components/Kerst";
 import { useEmailControle } from "@/hooks/useEmailControle";
 import { useLaadsequentie } from "@/hooks/useLaadsequentie";
 import { pandContourOpties, usePandContour } from "@/hooks/usePandContour";
@@ -441,9 +442,10 @@ export const StapGegevens = ({ input, adres, onOntgrendeld, overzichtUrl }: Stap
           Weg (eigenaar 01-12-2026): de kop "Nog één stap tot je overzicht" en
           het formulier eronder zeggen dat al. */}
       <div
-        className={`instap-tegel-groen instap-in rounded-[24px] p-[18px] shadow-instap-tegel sm:p-[26px] ${naarAchtergrond}`}
+        className={`instap-tegel-groen instap-in relative rounded-[24px] p-[18px] shadow-instap-tegel sm:p-[26px] ${naarAchtergrond}`}
         style={{ ["--i" as string]: 2 }}
       >
+        <Kerstmuts />
         <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[230px_1fr] sm:gap-6">
           <Luchtfoto
             adres={adres}

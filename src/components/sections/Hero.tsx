@@ -2,6 +2,7 @@ import { Check, Search } from "lucide-react";
 
 import { CtaButton } from "@/components/CtaButton";
 import { GoogleG } from "@/components/GoogleG";
+import { KerstboomHero } from "@/components/Kerst";
 import { Sterren } from "@/components/Sterren";
 import { useGoogleReviews } from "@/hooks/useGoogleReviews";
 import { GOOGLE_REVIEWS_URL } from "@/lib/reviews";
@@ -43,6 +44,7 @@ export const Hero = () => {
           style={{ objectPosition: "center 28%" }}
         />
       </picture>
+      <KerstboomHero />
       {/* Inktblauw verloop over de foto: op de telefoon donker onderaan (daar
           staat de tekst), op desktop donker aan de linkerkant. */}
       <div className="home-hero-waas absolute inset-0" aria-hidden="true" />

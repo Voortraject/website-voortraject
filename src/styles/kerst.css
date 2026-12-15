@@ -1,0 +1,131 @@
+/* Kerstaankleding (src/components/Kerst.tsx). Alles is absoluut geplaatst en
+   vangt geen klikken, zodat de opmaak van de pagina zelf niet verandert. */
+.kerst-muts,
+.kerst-slinger-plek,
+.kerst-boom-hero,
+.kerst-boompjes {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---- Muts: de bontrand ligt schuin over de hoek ---- */
+.kerst-muts {
+  position: absolute;
+  z-index: 2;
+  height: auto;
+  max-width: none;
+  filter: drop-shadow(0 3px 5px hsl(var(--primary) / 0.22));
+}
+.kerst-muts-tegel {
+  width: 54px;
+  left: -16px;
+  top: -26px;
+}
+.kerst-muts-logo {
+  width: 38px;
+  left: -8px;
+  top: -13px;
+}
+@media (min-width: 640px) {
+  .kerst-muts-tegel {
+    width: 92px;
+    left: -31px;
+    top: -48px;
+  }
+}
+
+/* ---- Slinger ---- */
+/* Hoogte 0 in de stroom: schuift niets op en scrollt mee weg onder de sticky header. */
+.kerst-slinger-plek {
+  position: relative;
+  z-index: 40;
+  height: 0;
+}
+/* Het beeld is twee bogen breed (de tweede gespiegeld), dus het herhaalt naadloos. */
+.kerst-slinger {
+  --boog: 380px;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 80px;
+  background-repeat: repeat-x;
+  background-position: center -4px;
+  background-size: calc(var(--boog) * 2) auto;
+  filter: drop-shadow(0 3px 5px hsl(var(--primary) / 0.14));
+}
+@media (min-width: 768px) {
+  .kerst-slinger {
+    --boog: 520px;
+    height: 106px;
+    background-position: center -8px;
+  }
+}
+
+/* ---- Boom in de hero ---- */
+.kerst-boom-hero {
+  display: none;
+}
+/* Zelfde kader en uitsnede als de herofoto, anders schuift de strook los. */
+@media (min-width: 768px) {
+  .kerst-boom-hero {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 28%;
+  }
+}
+
+/* ---- Bomen langs de zijkanten van de subsidiecheck ---- */
+/* Geen z-index hier: dan zou het een eigen laag worden en mengt multiply niet
+   meer met de paginakleur. */
+.kerst-boompjes {
+  position: absolute;
+  inset: auto 0 0;
+  height: 0;
+}
+/* De voet zakt achter de footer, ook achter diens ronde hoek. */
+.kerst-boompje {
+  position: absolute;
+  bottom: -52px;
+  width: auto;
+  max-width: none;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(180deg, transparent, black 12%);
+          mask-image: linear-gradient(180deg, transparent, black 12%);
+}
+/* Telefoon: alleen de rechterboom, klein in de lege ruimte boven de footer. */
+.kerst-boompje-links {
+  display: none;
+}
+.kerst-boompje-rechts {
+  right: 0;
+  height: 190px;
+}
+.kerst-boompjes[data-breed="true"] .kerst-boompje {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .kerst-boompje-rechts {
+    height: 400px;
+  }
+}
+@media (min-width: 1200px) {
+  .kerst-boompje-rechts {
+    height: 600px;
+  }
+  /* Links verder weg: kleiner, meer buiten beeld en onscherper. */
+  .kerst-boompje-links {
+    display: block;
+    left: -36px;
+    height: 440px;
+    transform: scaleX(-1);
+    filter: blur(1.5px);
+  }
+}
+@media (min-width: 1600px) {
+  .kerst-boompjes[data-breed="true"] .kerst-boompje {
+    display: block;
+  }
+}

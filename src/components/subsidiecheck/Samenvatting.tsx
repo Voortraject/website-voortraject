@@ -1,6 +1,7 @@
 import { forwardRef, useId, type ReactNode } from "react";
 import { Check, House, Loader2 } from "lucide-react";
 
+import { Kerstmuts } from "@/components/Kerst";
 import { type Bewonertype, formatEuro, type Samenvatting as SamenvattingData, type TopBedrag } from "@/lib/subsidies";
 
 import { TelOp } from "./TelOp";
@@ -67,6 +68,7 @@ export const Samenvatting = forwardRef<HTMLDivElement, SamenvattingProps>(functi
 
   return (
     <section aria-labelledby={titelId} className="rs-hoofd px-5 pb-6 pt-5 sm:px-8 sm:pb-7 sm:pt-6 md:px-9 md:pb-8 md:pt-8">
+      <Kerstmuts />
       {/* Kop en huisicoon op één regel. Eén focus: de oker knop. Geen adres
           (dat staat bij de luchtfoto) en geen wijzig-links: adres en situatie
           aanpassen kan via de stap "Jouw woning" in de voortgang bovenaan. */}

@@ -2,6 +2,7 @@ import { FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Check, Loader2, MapPin } from "lucide-react";
 
+import { Kerstmuts } from "@/components/Kerst";
 import { SUBSIDIECHECK_BELOFTES } from "@/config/beloftes";
 import { GEMIDDELDE_REGELINGEN_ZIN } from "@/config/cijfers";
 import { usePdokAdres } from "@/hooks/usePdokAdres";
@@ -336,9 +337,10 @@ export const StapAdres = ({
           herkenning, de keuzes en de knop. Zacht verloop van boven naar wit
           en schaduw in plaats van een rand, zoals de kaarten in het CRM. */}
       <div
-        className="instap-tegel instap-in rounded-[24px] p-[18px] shadow-instap-tegel sm:p-[26px]"
+        className="instap-tegel instap-in relative rounded-[24px] p-[18px] shadow-instap-tegel sm:p-[26px]"
         style={{ ["--i" as string]: 3 }}
       >
+        <Kerstmuts />
         {/* Adres: compacte bevestiging (bv. vanaf de homepage) of invulvelden.
             Geen kopje "Jouw adres" met huisrondje erboven (eigenaar 01-12-2026):
             de labels zeggen het al, en zonder die regel past de hele stap met
