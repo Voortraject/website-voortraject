@@ -2,7 +2,7 @@ import { FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Check, Loader2, MapPin } from "lucide-react";
 
-import { KerstbomenKop, Kerstmuts, kerstSmal } from "@/components/Kerst";
+import { Kerstmuts } from "@/components/Kerst";
 import { SUBSIDIECHECK_BELOFTES } from "@/config/beloftes";
 import { GEMIDDELDE_REGELINGEN_ZIN } from "@/config/cijfers";
 import { usePdokAdres } from "@/hooks/usePdokAdres";
@@ -322,9 +322,7 @@ export const StapAdres = ({
       {!bevestigdAdres && (
         // De negatieve bovenmarge heft een deel van de mt-6 van de
         // formulierwrapper op, zodat deze regel als subregel onder de kop hangt.
-        <p
-          className={`mx-auto -mt-3 mb-[30px] max-w-[46ch] text-center text-[15.5px] leading-normal text-instap-zacht sm:text-[16.5px] ${kerstSmal()}`}
-        >
+        <p className="mx-auto -mt-3 mb-[30px] max-w-[46ch] text-center text-[15.5px] leading-normal text-instap-zacht sm:text-[16.5px]">
           {bewonertype === "woningeigenaar" ? (
             <>
               Vul je adres in. <span className="block sm:inline">{GEMIDDELDE_REGELINGEN_ZIN}</span>
@@ -338,7 +336,6 @@ export const StapAdres = ({
       {/* Eén lichte tegel met alles wat hier moet gebeuren: adres, de
           herkenning, de keuzes en de knop. Zacht verloop van boven naar wit
           en schaduw in plaats van een rand, zoals de kaarten in het CRM. */}
-      <KerstbomenKop />
       <div
         className="instap-tegel instap-in relative rounded-[24px] p-[18px] shadow-instap-tegel sm:p-[26px]"
         style={{ ["--i" as string]: 3 }}

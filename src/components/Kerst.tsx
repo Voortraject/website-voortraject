@@ -69,19 +69,3 @@ export const Kerstboompjes = ({ breed = false }: { breed?: boolean }) =>
       <img src={boomRand} alt="" draggable={false} loading="lazy" className="kerst-boompje kerst-boompje-rechts" />
     </div>
   ) : null;
-
-/**
- * Alleen op de telefoon: twee bomen naast de kop van de check, met hun voet achter de
- * invultegel, zodat je ze meteen op het eerste scherm ziet. Zet dit direct vóór de
- * tegel; die moet `relative` zijn, anders staan de bomen ervoor. De tekst ernaast
- * krijgt `kerstSmal()`, zodat hij niet door de takken loopt.
- */
-export const KerstbomenKop = () =>
-  isKerst() ? (
-    <div className="kerst-bomen-kop" aria-hidden="true">
-      <img src={boomRand} alt="" draggable={false} loading="lazy" className="kerst-kopboom kerst-kopboom-links" />
-      <img src={boomRand} alt="" draggable={false} loading="lazy" className="kerst-kopboom kerst-kopboom-rechts" />
-    </div>
-  ) : null;
-
-export const kerstSmal = (): string => (isKerst() ? "kerst-smal" : "");

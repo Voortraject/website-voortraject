@@ -1,7 +1,7 @@
 /* Kerstaankleding (src/components/Kerst.tsx). Alles is absoluut geplaatst en
-   vangt geen klikken, zodat de opmaak van de pagina zelf niet verandert. Twee
-   uitzonderingen op de telefoon in de subsidiecheck: wat extra ruimte boven de
-   footer en een smallere subregel naast de bomen. */
+   vangt geen klikken, zodat de opmaak van de pagina zelf niet verandert. Eén
+   uitzondering: op telefoon en tablet krijgt de subsidiecheck wat extra ruimte
+   boven de footer, voor de bomen. */
 .kerst-muts,
 .kerst-slinger-plek,
 .kerst-boom-hero,
@@ -102,17 +102,17 @@
    een strook boven de footer. Links kleiner en onscherper, alsof hij verder weg staat. */
 .kerst-boompje-links {
   left: 0;
-  height: 230px;
+  height: 210px;
   transform: scaleX(-1);
   filter: blur(0.6px);
 }
 .kerst-boompje-rechts {
   right: 0;
-  height: 300px;
+  height: 270px;
 }
 @media (max-width: 1023px) {
   section:has(> .kerst-boompjes) {
-    padding-bottom: 180px;
+    padding-bottom: 152px;
   }
 }
 @media (min-width: 1024px) {
@@ -141,47 +141,4 @@
   .kerst-boompjes[data-breed="true"] .kerst-boompje {
     display: block;
   }
-}
-
-/* ---- Bomen naast de kop van de check, alleen op de telefoon ---- */
-/* Net als hierboven geen z-index, anders mengt multiply niet met de paginakleur. */
-.kerst-bomen-kop {
-  display: none;
-  position: relative;
-  height: 0;
-  pointer-events: none;
-  user-select: none;
-}
-@media (max-width: 639px) {
-  .kerst-bomen-kop {
-    display: block;
-  }
-  /* Ruimte voor de takken, en de regels even lang. */
-  p.kerst-smal {
-    max-width: 244px;
-    text-wrap: balance;
-  }
-}
-/* De voet zakt achter de tegel. Naast de tegel blijft een strook van de boom zichtbaar,
-   dus die vervaagt naar onderen; anders zie je daar een rechte snijrand. Vanaf de
-   schermrand gemeten, niet vanaf de kolom. */
-.kerst-kopboom {
-  --uit-beeld: 34px;
-  position: absolute;
-  bottom: -100px;
-  width: auto;
-  max-width: none;
-  mix-blend-mode: multiply;
-  -webkit-mask-image: linear-gradient(180deg, transparent, black 12%, black 66%, transparent 96%);
-          mask-image: linear-gradient(180deg, transparent, black 12%, black 66%, transparent 96%);
-}
-.kerst-kopboom-links {
-  left: calc(50% - 50vw - var(--uit-beeld));
-  height: 265px;
-  transform: scaleX(-1);
-  filter: blur(0.6px);
-}
-.kerst-kopboom-rechts {
-  right: calc(50% - 50vw - var(--uit-beeld));
-  height: 310px;
 }

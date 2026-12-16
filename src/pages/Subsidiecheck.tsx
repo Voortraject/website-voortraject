@@ -4,7 +4,7 @@ import { Loader2 } from "lucide-react";
 
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Kerstboompjes, kerstSmal } from "@/components/Kerst";
+import { Kerstboompjes } from "@/components/Kerst";
 import { Seo } from "@/components/Seo";
 import { Binnenkort } from "@/components/subsidiecheck/Binnenkort";
 import {
@@ -397,9 +397,7 @@ const SubsidiecheckLive = () => {
                 {kop.titel}
               </h1>
               {kop.sub && (
-                <p
-                  className={`mx-auto mt-2 max-w-md text-center text-[14px] leading-relaxed text-muted-foreground sm:text-[15px] ${kerstSmal()}`}
-                >
+                <p className="mx-auto mt-2 max-w-md text-center text-[14px] leading-relaxed text-muted-foreground sm:text-[15px]">
                   {kop.sub}
                 </p>
               )}
