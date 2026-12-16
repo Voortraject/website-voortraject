@@ -1,5 +1,7 @@
 /* Kerstaankleding (src/components/Kerst.tsx). Alles is absoluut geplaatst en
-   vangt geen klikken, zodat de opmaak van de pagina zelf niet verandert. */
+   vangt geen klikken, zodat de opmaak van de pagina zelf niet verandert. Eén
+   uitzondering: op telefoon en tablet krijgt de subsidiecheck wat extra ruimte
+   boven de footer, voor de bomen. */
 .kerst-muts,
 .kerst-slinger-plek,
 .kerst-boom-hero,
@@ -41,14 +43,15 @@
   z-index: 40;
   height: 0;
 }
-/* Het beeld is twee bogen breed (de tweede gespiegeld), dus het herhaalt naadloos. */
+/* Het beeld is twee bogen breed (de tweede gespiegeld), dus het herhaalt naadloos.
+   Op de telefoon precies één boog van hoek tot hoek; breder hangt de punt in het midden. */
 .kerst-slinger {
-  --boog: 380px;
+  --boog: max(100vw, 360px);
   position: absolute;
   inset: 0 0 auto;
-  height: 80px;
+  height: 22vw;
   background-repeat: repeat-x;
-  background-position: center -4px;
+  background-position: left -4px;
   background-size: calc(var(--boog) * 2) auto;
   filter: drop-shadow(0 3px 5px hsl(var(--primary) / 0.14));
 }
@@ -95,18 +98,28 @@
   -webkit-mask-image: linear-gradient(180deg, transparent, black 12%);
           mask-image: linear-gradient(180deg, transparent, black 12%);
 }
-/* Telefoon: alleen de rechterboom, klein in de lege ruimte boven de footer. */
+/* Telefoon en tablet: naast de inhoud is geen plek, dus staan de bomen eronder, in
+   een strook boven de footer. Links kleiner en onscherper, alsof hij verder weg staat. */
 .kerst-boompje-links {
-  display: none;
+  left: 0;
+  height: 210px;
+  transform: scaleX(-1);
+  filter: blur(0.6px);
 }
 .kerst-boompje-rechts {
   right: 0;
-  height: 190px;
+  height: 270px;
 }
-.kerst-boompjes[data-breed="true"] .kerst-boompje {
-  display: none;
+@media (max-width: 1023px) {
+  section:has(> .kerst-boompjes) {
+    padding-bottom: 152px;
+  }
 }
 @media (min-width: 1024px) {
+  .kerst-boompjes[data-breed="true"] .kerst-boompje,
+  .kerst-boompje-links {
+    display: none;
+  }
   .kerst-boompje-rechts {
     height: 400px;
   }
