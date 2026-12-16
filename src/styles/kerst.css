@@ -1,5 +1,7 @@
 /* Kerstaankleding (src/components/Kerst.tsx). Alles is absoluut geplaatst en
-   vangt geen klikken, zodat de opmaak van de pagina zelf niet verandert. */
+   vangt geen klikken, zodat de opmaak van de pagina zelf niet verandert. Twee
+   uitzonderingen op de telefoon in de subsidiecheck: wat extra ruimte boven de
+   footer en een smallere subregel naast de bomen. */
 .kerst-muts,
 .kerst-slinger-plek,
 .kerst-boom-hero,
@@ -41,14 +43,15 @@
   z-index: 40;
   height: 0;
 }
-/* Het beeld is twee bogen breed (de tweede gespiegeld), dus het herhaalt naadloos. */
+/* Het beeld is twee bogen breed (de tweede gespiegeld), dus het herhaalt naadloos.
+   Op de telefoon precies één boog van hoek tot hoek; breder hangt de punt in het midden. */
 .kerst-slinger {
-  --boog: 380px;
+  --boog: max(100vw, 360px);
   position: absolute;
   inset: 0 0 auto;
-  height: 80px;
+  height: 22vw;
   background-repeat: repeat-x;
-  background-position: center -4px;
+  background-position: left -4px;
   background-size: calc(var(--boog) * 2) auto;
   filter: drop-shadow(0 3px 5px hsl(var(--primary) / 0.14));
 }
@@ -95,18 +98,28 @@
   -webkit-mask-image: linear-gradient(180deg, transparent, black 12%);
           mask-image: linear-gradient(180deg, transparent, black 12%);
 }
-/* Telefoon: alleen de rechterboom, klein in de lege ruimte boven de footer. */
+/* Telefoon en tablet: naast de inhoud is geen plek, dus staan de bomen eronder, in
+   een strook boven de footer. Links kleiner en onscherper, alsof hij verder weg staat. */
 .kerst-boompje-links {
-  display: none;
+  left: 0;
+  height: 230px;
+  transform: scaleX(-1);
+  filter: blur(0.6px);
 }
 .kerst-boompje-rechts {
   right: 0;
-  height: 190px;
+  height: 300px;
 }
-.kerst-boompjes[data-breed="true"] .kerst-boompje {
-  display: none;
+@media (max-width: 1023px) {
+  section:has(> .kerst-boompjes) {
+    padding-bottom: 180px;
+  }
 }
 @media (min-width: 1024px) {
+  .kerst-boompjes[data-breed="true"] .kerst-boompje,
+  .kerst-boompje-links {
+    display: none;
+  }
   .kerst-boompje-rechts {
     height: 400px;
   }
@@ -128,4 +141,47 @@
   .kerst-boompjes[data-breed="true"] .kerst-boompje {
     display: block;
   }
+}
+
+/* ---- Bomen naast de kop van de check, alleen op de telefoon ---- */
+/* Net als hierboven geen z-index, anders mengt multiply niet met de paginakleur. */
+.kerst-bomen-kop {
+  display: none;
+  position: relative;
+  height: 0;
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-width: 639px) {
+  .kerst-bomen-kop {
+    display: block;
+  }
+  /* Ruimte voor de takken, en de regels even lang. */
+  p.kerst-smal {
+    max-width: 244px;
+    text-wrap: balance;
+  }
+}
+/* De voet zakt achter de tegel. Naast de tegel blijft een strook van de boom zichtbaar,
+   dus die vervaagt naar onderen; anders zie je daar een rechte snijrand. Vanaf de
+   schermrand gemeten, niet vanaf de kolom. */
+.kerst-kopboom {
+  --uit-beeld: 34px;
+  position: absolute;
+  bottom: -100px;
+  width: auto;
+  max-width: none;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(180deg, transparent, black 12%, black 66%, transparent 96%);
+          mask-image: linear-gradient(180deg, transparent, black 12%, black 66%, transparent 96%);
+}
+.kerst-kopboom-links {
+  left: calc(50% - 50vw - var(--uit-beeld));
+  height: 265px;
+  transform: scaleX(-1);
+  filter: blur(0.6px);
+}
+.kerst-kopboom-rechts {
+  right: calc(50% - 50vw - var(--uit-beeld));
+  height: 310px;
 }

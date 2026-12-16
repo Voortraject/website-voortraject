@@ -58,7 +58,9 @@ export const KerstboomHero = () =>
  * met hun voet achter de footer. Het beeld is een foto tegen een witte muur; met
  * `mix-blend-mode: multiply` valt het wit weg en blijft de zachte schaduw staan, dus
  * er is geen uitgeknipte rand. `breed`: de inhoud neemt de hele kolom in (het
- * resultaat), dan staan ze er alleen als er naast die kolom echt plek is.
+ * resultaat), dan staan ze er op desktop alleen als er naast die kolom echt plek is.
+ * Op telefoon en tablet is er naast de inhoud nooit plek: daar staan ze eronder, in
+ * een strook boven de footer (de extra ruimte komt uit kerst.css).
  */
 export const Kerstboompjes = ({ breed = false }: { breed?: boolean }) =>
   isKerst() ? (
@@ -67,3 +69,19 @@ export const Kerstboompjes = ({ breed = false }: { breed?: boolean }) =>
       <img src={boomRand} alt="" draggable={false} loading="lazy" className="kerst-boompje kerst-boompje-rechts" />
     </div>
   ) : null;
+
+/**
+ * Alleen op de telefoon: twee bomen naast de kop van de check, met hun voet achter de
+ * invultegel, zodat je ze meteen op het eerste scherm ziet. Zet dit direct vóór de
+ * tegel; die moet `relative` zijn, anders staan de bomen ervoor. De tekst ernaast
+ * krijgt `kerstSmal()`, zodat hij niet door de takken loopt.
+ */
+export const KerstbomenKop = () =>
+  isKerst() ? (
+    <div className="kerst-bomen-kop" aria-hidden="true">
+      <img src={boomRand} alt="" draggable={false} loading="lazy" className="kerst-kopboom kerst-kopboom-links" />
+      <img src={boomRand} alt="" draggable={false} loading="lazy" className="kerst-kopboom kerst-kopboom-rechts" />
+    </div>
+  ) : null;
+
+export const kerstSmal = (): string => (isKerst() ? "kerst-smal" : "");

@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { KerstboomHero, Kerstboompjes, Kerstmuts, Kerstslinger } from "@/components/Kerst";
+import { KerstbomenKop, KerstboomHero, Kerstboompjes, Kerstmuts, kerstSmal, Kerstslinger } from "@/components/Kerst";
 import { isKerst } from "@/config/kerst";
 
 // De aankleding moet na de feestdagen vanzelf weg zijn, zonder deploy, en mag
@@ -14,6 +14,7 @@ const Alles = () => (
     <Kerstslinger />
     <KerstboomHero />
     <Kerstboompjes />
+    <KerstbomenKop />
   </>
 );
 
@@ -33,7 +34,7 @@ describe("kerstaankleding", () => {
   it("is in december versiering: elk onderdeel op aria-hidden", () => {
     vi.setSystemTime(new Date("2026-12-20T12:00:00+01:00"));
     const { container } = render(<Alles />);
-    expect(container.children).toHaveLength(5);
+    expect(container.children).toHaveLength(6);
     for (const el of container.children) expect(el.getAttribute("aria-hidden")).toBe("true");
   });
 
@@ -41,5 +42,6 @@ describe("kerstaankleding", () => {
     vi.setSystemTime(new Date("2027-01-01T12:00:00+01:00"));
     const { container } = render(<Alles />);
     expect(container).toBeEmptyDOMElement();
+    expect(kerstSmal()).toBe("");
   });
 });
