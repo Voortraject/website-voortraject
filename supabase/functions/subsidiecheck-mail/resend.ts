@@ -22,6 +22,11 @@ export async function verstuurMail(opts: {
   text?: string;
   /** Extra mailkoppen, zoals List-Unsubscribe (afmelden.ts). */
   headers?: Record<string, string>;
+  /**
+   * Resend verstuurt met dezelfde sleutel binnen 24 uur geen tweede mail: dezelfde inhoud geeft
+   * het eerste antwoord terug, andere inhoud een 409. Zie overzichtSleutel in adresWijzigen.ts.
+   */
+  eenmaligSleutel?: string;
 }): Promise<boolean> {
   const body: Record<string, unknown> = {
     from: opts.from,
@@ -35,7 +40,11 @@ export async function verstuurMail(opts: {
 
   const res = await fetch(RESEND_ENDPOINT, {
     method: "POST",
-    headers: { Authorization: `Bearer ${opts.apiKey}`, "Content-Type": "application/json" },
+    headers: {
+      Authorization: `Bearer ${opts.apiKey}`,
+      "Content-Type": "application/json",
+      ...(opts.eenmaligSleutel ? { "Idempotency-Key": opts.eenmaligSleutel } : {}),
+    },
     body: JSON.stringify(body),
   });
   if (!res.ok) {

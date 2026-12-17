@@ -44,7 +44,8 @@ interface DirectContactProps {
 // typt. Die route gaat buiten ons formulier om en is daarom altijd zichtbaar,
 // ook als het versturen net gefaald is.
 export const DirectContact = ({ input, adres, overzichtUrl, voorstel }: DirectContactProps) => {
-  // Eén keer lezen bij het mounten: wisselt niet meer binnen dit scherm.
+  // Eén keer lezen bij het mounten: wisselt niet meer binnen dit scherm, behalve het e-mailadres
+  // (bekendAdres hieronder).
   const [bekend] = useState(() => leesContact());
 
   const [bericht, setBericht] = useState("");
@@ -78,7 +79,10 @@ export const DirectContact = ({ input, adres, overzichtUrl, voorstel }: DirectCo
   const geladenOp = useRef(Date.now());
 
   const adresRegel = `${adres.straatnaam} ${input.huisnummer}${input.toevoeging ? ` ${input.toevoeging}` : ""}, ${adres.woonplaatsnaam}`;
-  const antwoordAdres = bekend?.email ?? email.trim();
+  // Vers gelezen: de bezoeker kan zijn adres bovenaan het resultaat verbeteren (GemaildNaar). De
+  // function zoekt de lead op id én adres, dus met het oude adres zou er een dubbele lead komen.
+  const bekendAdres = () => (bekend ? (leesContact()?.email ?? bekend.email) : undefined);
+  const antwoordAdres = bekendAdres() ?? email.trim();
 
   // Vooringevuld WhatsApp-bericht: de bezoeker hoeft alleen zijn vraag nog te
   // typen, wij weten meteen over welk adres het gaat.
@@ -115,7 +119,7 @@ export const DirectContact = ({ input, adres, overzichtUrl, voorstel }: DirectCo
         voornaam: bekend?.voornaam ?? voornaam,
         tussenvoegsel: bekend?.tussenvoegsel ?? "",
         achternaam: bekend?.achternaam ?? achternaam,
-        email: bekend?.email ?? email,
+        email: bekendAdres() ?? email,
         telefoon,
       },
       { telefoonVerplicht: false },

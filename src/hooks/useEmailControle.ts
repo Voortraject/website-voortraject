@@ -27,14 +27,28 @@ import {
  *   - Staat er een suggestie, dan houdt de eerste klik op versturen even stil, zodat de vraag
  *     niet gemist wordt. Klopt het adres toch, dan gaat het bij de tweede klik gewoon door.
  *     We passen het adres nooit zelf aan.
- *   - Elke storing of time-out van de domeincheck laat de bezoeker door (fail-open).
+ *   - Geeft het formulier `vraagPostvak` mee, dan kijken we ook of het postvak zelf bestaat. Is
+ *     dat zeker niet zo, dan vragen we of het adres klopt, op dezelfde manier: de eerste klik
+ *     op versturen staat stil, de tweede gaat door.
+ *   - Elke storing of time-out van deze controles laat de bezoeker door (fail-open).
  */
+
+/** Bestaat dit postvak? Alleen "bestaat_niet" is een oordeel; al het andere is "onbekend". */
+export type PostvakVraag = (adres: string) => Promise<"bestaat_niet" | "onbekend">;
+
+/**
+ * Zo lang wacht het versturen hooguit nog op de postvakvraag. Die start al bij het verlaten
+ * van het veld, dus normaal is het antwoord er dan al.
+ */
+export const POSTVAK_WACHT_MS = 2500;
 
 type Staat = {
   /** Het genormaliseerde adres waar deze uitkomst bij hoort. Typt de bezoeker verder, dan vervalt hij. */
   adres: string;
   domein: DomeinOordeel | "bezig";
-  /** Het versturen is voor dit adres al één keer tegengehouden vanwege de suggestie. */
+  /** Het postvak bestaat zeker niet, terwijl het domein wel mail aanneemt. */
+  postvakWeg?: boolean;
+  /** Het versturen is voor dit adres al één keer tegengehouden vanwege een vraag onder het veld. */
   alGevraagd: boolean;
 };
 
@@ -49,7 +63,9 @@ export type EmailControle = {
   ongeldig: boolean;
   /** Voorgestelde correctie, bijvoorbeeld "jan@gmail.com". */
   suggestie: string | null;
-  /** Het versturen is net tegengehouden voor de suggestie; een tweede klik gaat door. */
+  /** Het postvak lijkt niet te bestaan. Een vraag, geen fout: de bezoeker mag door. */
+  postvakWeg: boolean;
+  /** Het versturen is net tegengehouden voor een vraag onder het veld; een tweede klik gaat door. */
   alGevraagd: boolean;
   /** Bij het verlaten van het veld. */
   controleer: () => void;
@@ -71,7 +87,12 @@ function focusVeld(veld: HTMLInputElement | null) {
   veld.focus({ preventScroll: true });
 }
 
-export function useEmailControle(email: string, onWijzig: (nieuw: string) => void): EmailControle {
+export function useEmailControle(
+  email: string,
+  onWijzig: (nieuw: string) => void,
+  /** Een vaste functie (buiten het component), anders start de controle bij elke render opnieuw. */
+  vraagPostvak?: PostvakVraag,
+): EmailControle {
   const hintId = useId();
   const ref = useRef<HTMLInputElement>(null);
   const [staat, setStaatState] = useState<Staat | null>(null);
@@ -87,7 +108,27 @@ export function useEmailControle(email: string, onWijzig: (nieuw: string) => voi
   const actueel = staat && staat.adres === adres ? staat : null;
   const suggestie = actueel ? domeinSuggestie(email) : null;
   const ongeldig = actueel?.domein === "bestaat_niet";
-  const heeftHint = ongeldig || !!suggestie;
+  const postvakWeg = !!actueel?.postvakWeg;
+  const heeftHint = ongeldig || !!suggestie || postvakWeg;
+
+  // De laatste postvakvraag, zodat het versturen meelift op de vraag van het verlaten van het veld.
+  const postvakRef = useRef<{ adres: string; antwoord: ReturnType<PostvakVraag> } | null>(null);
+
+  /** Vraagt (één keer per adres) of het postvak bestaat en verwerkt de uitkomst. */
+  const checkPostvak = useCallback(
+    async (nu: string) => {
+      // Bij een suggestie eerst de vraag over het domein: anders staan er twee vragen onder het veld.
+      if (!vraagPostvak || domeinSuggestie(nu)) return "onbekend";
+      if (postvakRef.current?.adres !== nu) {
+        postvakRef.current = { adres: nu, antwoord: vraagPostvak(nu).catch(() => "onbekend" as const) };
+      }
+      const antwoord = await postvakRef.current.antwoord;
+      const huidig = staatRef.current;
+      if (antwoord === "bestaat_niet" && huidig?.adres === nu) setStaat({ ...huidig, postvakWeg: true });
+      return antwoord;
+    },
+    [setStaat, vraagPostvak],
+  );
 
   /** Start (of hergebruikt) de domeincheck voor dit adres en verwerkt de uitkomst. */
   const start = useCallback(
@@ -98,11 +139,14 @@ export function useEmailControle(email: string, onWijzig: (nieuw: string) => voi
       return controleerDomein(domein).then((oordeel) => {
         const huidig = staatRef.current;
         // Alleen tonen als de bezoeker intussen niet iets anders is gaan typen.
-        if (huidig && huidig.adres === nu) setStaat({ ...huidig, domein: oordeel });
+        if (huidig && huidig.adres === nu) {
+          setStaat({ ...huidig, domein: oordeel });
+          if (oordeel !== "bestaat_niet") void checkPostvak(nu);
+        }
         return oordeel;
       });
     },
-    [setStaat],
+    [checkPostvak, setStaat],
   );
 
   const controleer = useCallback(() => {
@@ -138,8 +182,19 @@ export function useEmailControle(email: string, onWijzig: (nieuw: string) => voi
       focusVeld(ref.current);
       return false;
     }
+    if (!alGevraagd) {
+      const postvak = await Promise.race([
+        checkPostvak(adres),
+        new Promise<"onbekend">((klaar) => setTimeout(() => klaar("onbekend"), POSTVAK_WACHT_MS)),
+      ]);
+      if (postvak === "bestaat_niet") {
+        setStaat({ adres, domein: oordeel, postvakWeg: true, alGevraagd: true });
+        focusVeld(ref.current);
+        return false;
+      }
+    }
     return true;
-  }, [adres, setStaat, start]);
+  }, [adres, checkPostvak, setStaat, start]);
 
   // Fail-open: deze controle mag een aanvraag nooit tegenhouden door een eigen fout.
   const magVersturen = useCallback(async () => {
@@ -165,6 +220,7 @@ export function useEmailControle(email: string, onWijzig: (nieuw: string) => voi
     describedBy: heeftHint ? hintId : undefined,
     ongeldig,
     suggestie,
+    postvakWeg,
     alGevraagd: !!actueel?.alGevraagd,
     controleer,
     accepteer,

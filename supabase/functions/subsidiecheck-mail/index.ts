@@ -22,6 +22,12 @@
 // mail naar het team, met de bezoeker als antwoordadres. `notities` raakt deze
 // route niet meer aan; dat veld is van het team. Zie bericht.ts.
 //
+// Twee kleine acties tegen typefouten in het e-mailadres (december 2026):
+//   "mailcheck"      — bestaat het postvak? De site vraagt het bij het verlaten van het
+//                      veld. Alleen een waarschuwing, nooit een blokkade. Zie postvak.ts.
+//   "adres_wijzigen" — de bezoeker verbetert zijn adres op het resultaat: dezelfde lead,
+//                      en het overzicht gaat naar het nieuwe adres. Zie adresWijzigen.ts.
+//
 // Benodigde secrets (Supabase → Edge Functions → Secrets):
 //   RESEND_API_KEY   — API-key van resend.com (verplicht voor automatische mail)
 //   (MAIL_FROM leest deze function sinds 26-11-2026 niet meer: de afzender is AFZENDER in resend.ts,
@@ -31,6 +37,8 @@
 //   MAIL_BCC         — optioneel, alleen nog die terugval voor MAIL_TEAM. Gaat
 //                      niet meer als bcc onder het overzicht aan de bezoeker.
 //   MAIL_REPLY_TO    — optioneel, antwoordadres, standaard info@voortraject.nl
+//   VERIFALIA_USERNAME, VERIFALIA_PASSWORD — voor "mailcheck", gedeeld met de
+//                      CRM-function email-check. Ontbreken ze, dan is er geen oordeel.
 // SUPABASE_URL en SUPABASE_SERVICE_ROLE_KEY worden automatisch geïnjecteerd.
 //
 // Benodigde kolommen op `leads_bewoners` (levert het CRM, live sinds 25-10-2026):
@@ -101,9 +109,18 @@ import {
   type MailRegeling,
 } from "./beveiliging.ts";
 import { mailAanhef } from "./aanhef.ts";
+import {
+  maakWijzigbewijs,
+  overzichtSleutel,
+  wijzigbewijsKlopt,
+  wijzigLeadAdres,
+  type GewijzigdeLead,
+  type WijzigClient,
+} from "./adresWijzigen.ts";
 import { afmeldKoppen, haalAfmeldlinks, type AfmeldClient } from "./afmelden.ts";
 import { bepaalBericht, bepaalHulpvragen, verwerkBericht, type BerichtClient } from "./bericht.ts";
 import { insertLead } from "./leadInsert.ts";
+import { controleerPostvak, maakIpRem, type PostvakClient } from "./postvak.ts";
 import { AFZENDER, verstuurMail } from "./resend.ts";
 import { escapeHtml, maakOverzichtMail, type BagAdres } from "./overzichtMail.ts";
 
@@ -221,7 +238,8 @@ type Payload = {
   /**
    * "bericht" = wat de bezoeker na de poort doet (zie `soort`), bij de bestaande
    * lead (`leadId`) of anders bij een nieuwe. Zonder actie: de gewone route
-   * (lead + subsidieoverzicht naar de bezoeker).
+   * (lead + subsidieoverzicht naar de bezoeker). "mailcheck" en "adres_wijzigen":
+   * zie postvak.ts en adresWijzigen.ts.
    */
   actie?: string;
   /**
@@ -238,8 +256,12 @@ type Payload = {
    * deze function hem ook nog begrijpt.
    */
   bericht?: string;
-  /** Alleen bij actie "bericht": lead uit deze sessie, voorkomt een dubbele lead. */
+  /** Lead uit deze sessie. Bij "bericht" voorkomt hij een dubbele lead, bij "adres_wijzigen" is hij verplicht. */
   leadId?: string;
+  /** Alleen bij actie "adres_wijzigen": het verbeterde adres (`email` is dan het oude). */
+  nieuwEmail?: unknown;
+  /** Alleen bij actie "adres_wijzigen": het bewijs uit het antwoord op de gewone route. */
+  wijzigbewijs?: unknown;
   /** Labels van de poort-tegels "Waar wil je hulp bij?", voor `subsidiecheck_hulpvragen`. */
   hulpvragen?: unknown;
   /**
@@ -562,6 +584,146 @@ async function eerderOverzicht(supabase: ZoekClient, email: string): Promise<str
   }
 }
 
+// ---- Controles en mail, gedeeld door de gewone route en "adres_wijzigen" ----
+
+const ADRES_BESTAAT_NIET = "Dit e-mailadres lijkt niet te bestaan. Controleer het even.";
+
+const maakClient = () => createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+/** False alleen als de DNS zeker zegt dat dit domein geen mail aanneemt. Bij twijfel: doorlaten. */
+async function domeinNeemtMailAan(email: string): Promise<boolean> {
+  const domein = email.split("@")[1] ?? "";
+  const mailserver = await heeftMailserver(domein, (d, t): Promise<unknown[]> =>
+    t === "MX" ? Deno.resolveDns(d, "MX") : t === "A" ? Deno.resolveDns(d, "A") : Deno.resolveDns(d, "AAAA"),
+  );
+  if (mailserver === "onbekend") console.warn("Mailserver-check onbeslist, adres doorgelaten");
+  return mailserver !== "nee";
+}
+
+/** Mag er mail uit? Nee alleen als Turnstile het token echt weigert. */
+async function turnstileLaatDoor(token: unknown, ip: string): Promise<boolean> {
+  const turnstile = await controleerTurnstile(token, Deno.env.get("TURNSTILE_SECRET_KEY"), ip);
+  if (turnstile === "uit") console.warn("TURNSTILE_SECRET_KEY ontbreekt: Turnstile-controle staat uit");
+  if (turnstile === "onbekend") console.warn("Turnstile niet bereikbaar, inzending doorgelaten");
+  if (turnstile === "geweigerd") console.warn("Turnstile geweigerd: lead opgeslagen, geen overzichtsmail");
+  return turnstile !== "geweigerd";
+}
+
+/**
+ * Stuurt het overzicht naar de bezoeker. Geeft terug of de mail weg is.
+ *
+ * In deze mail komt geen tekst uit de request: maakOverzichtMail leest zelf
+ * alleen de streng gevalideerde velden. Regelingen uit onze eigen bron,
+ * straat en plaats uit de BAG. Geen bewonertype of geen antwoord van de
+ * bron → een mail zonder lijst, met de link naar het overzicht online.
+ * De afmeldlinks komen uit de database, tegelijk met de beoordeling. Geen
+ * links (fout, te traag, ongeldig adres) → het overzicht gaat zonder.
+ */
+async function stuurOverzicht(
+  supabase: ReturnType<typeof maakClient>,
+  opts: { payload: Payload; aanhef: string; bouwjaar: number | null; email: string },
+): Promise<boolean> {
+  const { payload, aanhef, bouwjaar, email } = opts;
+  const apiKey = Deno.env.get("RESEND_API_KEY");
+  if (!apiKey) {
+    console.warn("RESEND_API_KEY ontbreekt — lead opgeslagen, geen automatische mail verstuurd.");
+    return false;
+  }
+  const [beoordeling, afmeldlinks] = await Promise.all([
+    haalBeoordeling(supabase),
+    haalAfmeldlinks(supabase as unknown as AfmeldClient, TENANT_ID, email),
+  ]);
+  const mail = await maakOverzichtMail({
+    payload,
+    aanhef,
+    bouwjaar,
+    beoordeling,
+    haalRegelingen: haalEigenRegelingen,
+    haalBagAdres,
+    afmeldPagina: afmeldlinks?.pagina,
+  });
+  if (!mail) {
+    console.error("Overzichtsmail niet op te bouwen (postcode of huisnummer ongeldig); lead staat er wel");
+    return false;
+  }
+  if (!mail.metLijst) console.warn("Overzichtsmail zonder lijst: geen bewonertype of eigen bron niet beschikbaar");
+  return verstuurMail({
+    apiKey,
+    from: AFZENDER,
+    to: email,
+    // Bewust geen bcc naar het team (sinds oktober 2026): het overzicht staat
+    // in het CRM bij de lead, en die kopie gaf per lead een mail zonder nieuws.
+    replyTo: Deno.env.get("MAIL_REPLY_TO") ?? DEFAULT_REPLY_TO,
+    subject: mail.onderwerp,
+    html: mail.html,
+    text: mail.text,
+    headers: afmeldKoppen(afmeldlinks),
+    // Hooguit één overzicht per adres per 24 uur, ook als de bezoeker zijn adres wijzigt.
+    eenmaligSleutel: await overzichtSleutel(email),
+  });
+}
+
+// ---- Actie "mailcheck": bestaat het postvak? Zie postvak.ts. ----
+
+const mailcheckMag = maakIpRem();
+
+async function actieMailcheck(payload: Payload, ip: string): Promise<Response> {
+  const email = typeof payload.email === "string" ? payload.email.trim() : "";
+  // Rare vorm of te veel vragen: geen fout maar geen oordeel, de bezoeker kan gewoon door.
+  if (!emailSyntaxGeldig(email) || isSysteemadres(email) || !mailcheckMag(ip)) return json({ postvak: "onbekend" });
+  const postvak = await controleerPostvak(email, {
+    supabase: maakClient() as unknown as PostvakClient,
+    inlog: { gebruiker: Deno.env.get("VERIFALIA_USERNAME"), wachtwoord: Deno.env.get("VERIFALIA_PASSWORD") },
+  });
+  return json({ postvak });
+}
+
+// ---- Actie "adres_wijzigen": een typefout verbeteren na het versturen. Zie adresWijzigen.ts. ----
+
+const WIJZIGEN_KAN_NIET = "Je e-mailadres kan hier niet meer worden aangepast.";
+
+async function actieAdresWijzigen(payload: Payload, ip: string): Promise<Response> {
+  const oud = typeof payload.email === "string" ? payload.email.trim() : "";
+  const nieuw = typeof payload.nieuwEmail === "string" ? payload.nieuwEmail.trim() : "";
+  const leadId = typeof payload.leadId === "string" && UUID_RE.test(payload.leadId) ? payload.leadId : null;
+  if (!emailSyntaxGeldig(nieuw)) return json({ error: "Dit lijkt geen geldig e-mailadres." }, 400);
+  if (isSysteemadres(nieuw)) return json({ error: "Gebruik een persoonlijk e-mailadres." }, 400);
+
+  const geheim = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  if (!leadId || !(await wijzigbewijsKlopt(geheim, leadId, oud, payload.wijzigbewijs))) {
+    return json({ error: WIJZIGEN_KAN_NIET }, 400);
+  }
+
+  // Hier gaat mail naar een vreemd adres, dus dezelfde controles als op de gewone route.
+  const supabase = maakClient();
+  const rem = await remControle(supabase, ip);
+  if (rem === "te-druk" || (rem === "onbekend" && throttled(ip))) {
+    return json({ error: "We ontvangen op dit moment veel aanvragen. Probeer het over een uur nog eens." }, 429);
+  }
+  if (!(await domeinNeemtMailAan(nieuw))) return json({ error: ADRES_BESTAAT_NIET }, 400);
+  const magMailen = await turnstileLaatDoor(payload.turnstileToken, ip);
+
+  let lead: GewijzigdeLead | null;
+  try {
+    lead = await wijzigLeadAdres(supabase as unknown as WijzigClient, { leadId, tenantId: TENANT_ID, oud, nieuw });
+  } catch (err) {
+    console.error("E-mailadres van de lead wijzigen faalde", err);
+    return json({ error: "Er ging iets mis. Probeer het later opnieuw." }, 500);
+  }
+  if (!lead) return json({ error: WIJZIGEN_KAN_NIET }, 400);
+
+  // Naam en bouwjaar komen van de lead zelf, niet uit de request.
+  const mailed =
+    magMailen &&
+    (await stuurOverzicht(supabase, {
+      payload,
+      aanhef: mailAanhef({ voornaam: lead.voornaam, naam: null }),
+      bouwjaar: lead.bouwjaar,
+      email: nieuw,
+    }));
+  return json({ ok: true, mailed, wijzigbewijs: await maakWijzigbewijs(geheim, leadId, nieuw) });
+}
+
 // ---- Handler ----
 
 Deno.serve(async (req: Request) => {
@@ -582,6 +744,11 @@ Deno.serve(async (req: Request) => {
   // Te snel ingevuld: zelfde stille reactie. De client houdt een mens al tegen
   // vóór deze grens (met een melding), dus wie hier komt is geen mens.
   if (teSnelIngevuld(payload.duurMs)) return json({ ok: true, mailed: false });
+
+  // Deze twee hebben geen naam of toestemming bij zich. Een oudere versie van deze
+  // function kent ze niet en antwoordt daarom 400, zonder iets op te slaan.
+  if (payload.actie === "mailcheck") return await actieMailcheck(payload, ip);
+  if (payload.actie === "adres_wijzigen") return await actieAdresWijzigen(payload, ip);
 
   // Naamvelden: de site stuurt voornaam/tussenvoegsel/achternaam; de database-
   // trigger stelt daar zelf `naam` uit samen. Oude gecachte bundles sturen nog
@@ -816,14 +983,7 @@ Deno.serve(async (req: Request) => {
 
   // Een domein zonder mailserver levert alleen bounces op, en bounces kosten
   // reputatie. Vangt ook typfouten als "gmial.com". Bij twijfel: doorlaten.
-  const domein = email.split("@")[1] ?? "";
-  const mailserver = await heeftMailserver(domein, (d, t): Promise<unknown[]> =>
-    t === "MX" ? Deno.resolveDns(d, "MX") : t === "A" ? Deno.resolveDns(d, "A") : Deno.resolveDns(d, "AAAA"),
-  );
-  if (mailserver === "nee") {
-    return json({ error: "Dit e-mailadres lijkt niet te bestaan. Controleer het even." }, 400);
-  }
-  if (mailserver === "onbekend") console.warn("Mailserver-check onbeslist, adres doorgelaten");
+  if (!(await domeinNeemtMailAan(email))) return json({ error: ADRES_BESTAAT_NIET }, 400);
 
   // Maximaal één overzicht per adres per 24 uur. Een tweede keer: geen nieuwe
   // lead en geen mail, wel het id van de lead die er al is, zodat een vraag op
@@ -835,11 +995,7 @@ Deno.serve(async (req: Request) => {
   // Turnstile. Geweigerd → de lead slaan we wél op (de lead is leidend, en een
   // echte bezoeker met een geblokkeerd script mag niet verdwijnen), maar er gaat
   // geen mail naar het ingetypte adres. Het team ziet de lead en volgt op.
-  const turnstile = await controleerTurnstile(payload.turnstileToken, Deno.env.get("TURNSTILE_SECRET_KEY"), ip);
-  if (turnstile === "uit") console.warn("TURNSTILE_SECRET_KEY ontbreekt: Turnstile-controle staat uit");
-  if (turnstile === "onbekend") console.warn("Turnstile niet bereikbaar, inzending doorgelaten");
-  if (turnstile === "geweigerd") console.warn("Turnstile geweigerd: lead opgeslagen, geen overzichtsmail");
-  const magMailen = turnstile !== "geweigerd";
+  const magMailen = await turnstileLaatDoor(payload.turnstileToken, ip);
 
   let leadId: string | null = null;
   try {
@@ -860,54 +1016,17 @@ Deno.serve(async (req: Request) => {
     return json({ error: "Er ging iets mis. Probeer het later opnieuw." }, 500);
   }
 
-  // 2) E-mail versturen (bonus — lead staat al veilig).
-  const apiKey = Deno.env.get("RESEND_API_KEY");
-  let mailed = false;
-  if (apiKey && magMailen) {
-    // In deze mail komt geen tekst uit de request: maakOverzichtMail leest zelf
-    // alleen de streng gevalideerde velden. Regelingen uit onze eigen bron,
-    // straat en plaats uit de BAG. Geen bewonertype of geen antwoord van de
-    // bron → een mail zonder lijst, met de link naar het overzicht online.
-    // De afmeldlinks komen uit de database, tegelijk met de beoordeling. Geen
-    // links (fout, te traag, ongeldig adres) → het overzicht gaat zonder.
-    const [beoordeling, afmeldlinks] = await Promise.all([
-      haalBeoordeling(supabase),
-      haalAfmeldlinks(supabase as unknown as AfmeldClient, TENANT_ID, email),
-    ]);
-    const mail = await maakOverzichtMail({
-      payload,
-      aanhef,
-      // Zelfde bouwjaar dat als verrijking bij de lead gaat: een gevalideerd
-      // getal, en de zin erover is onze eigen tekst.
-      bouwjaar,
-      beoordeling,
-      haalRegelingen: haalEigenRegelingen,
-      haalBagAdres,
-      afmeldPagina: afmeldlinks?.pagina,
-    });
-    if (!mail) {
-      console.error("Overzichtsmail niet op te bouwen (postcode of huisnummer ongeldig); lead staat er wel");
-    } else {
-      if (!mail.metLijst) console.warn("Overzichtsmail zonder lijst: geen bewonertype of eigen bron niet beschikbaar");
-      mailed = await verstuurMail({
-        apiKey,
-        from: AFZENDER,
-        to: email,
-        // Bewust geen bcc naar het team (sinds oktober 2026): het overzicht staat
-        // in het CRM bij de lead, en die kopie gaf per lead een mail zonder nieuws.
-        replyTo: Deno.env.get("MAIL_REPLY_TO") ?? DEFAULT_REPLY_TO,
-        subject: mail.onderwerp,
-        html: mail.html,
-        text: mail.text,
-        headers: afmeldKoppen(afmeldlinks),
-      });
-    }
-  } else if (!apiKey) {
-    console.warn("RESEND_API_KEY ontbreekt — lead opgeslagen, geen automatische mail verstuurd.");
-  }
+  // 2) E-mail versturen (bonus — lead staat al veilig). Zelfde bouwjaar dat als
+  // verrijking bij de lead gaat: een gevalideerd getal, en de zin erover is onze eigen tekst.
+  const mailed = magMailen && (await stuurOverzicht(supabase, { payload, aanhef, bouwjaar, email }));
+
+  // Het bewijs waarmee alleen deze browser het adres nog kan verbeteren (adresWijzigen.ts).
+  const wijzigbewijs = leadId
+    ? await maakWijzigbewijs(Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, leadId, email)
+    : undefined;
 
   // ok:true zolang de lead is opgeslagen; het team volgt op als de mail faalde.
   // `leadId` mag null zijn: de site gebruikt het alleen om een latere vraag aan
   // deze lead te koppelen en valt anders terug op een nieuwe lead.
-  return json({ ok: true, mailed, leadId });
+  return json({ ok: true, mailed, leadId, wijzigbewijs });
 });

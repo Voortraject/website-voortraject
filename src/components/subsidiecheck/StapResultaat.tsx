@@ -28,6 +28,7 @@ import { DeelDeCheck } from "./DeelDeCheck";
 import { DirectContact } from "./DirectContact";
 import { EersteStap } from "./EersteStap";
 import { GeenRegelingen } from "./GeenRegelingen";
+import { GemaildNaar } from "./GemaildNaar";
 import { kanOverzichtMailen } from "./leadFormulier";
 import { MobieleActiebalk } from "./MobieleActiebalk";
 import { Samenvatting } from "./Samenvatting";
@@ -261,17 +262,12 @@ export const StapResultaat = ({
           onderweg is. Dat is informatie die nergens anders staat. Zonder mail is
           de schermwissel zelf de bevestiging. */}
       {netBinnen && gemaildNaar && (
-        <p
-          role="status"
-          className={`mb-4 flex items-center justify-center gap-2 text-center text-[14px] text-[hsl(var(--rs-tekst-zacht))] ${
-            beweeg ? "animate-onthul" : ""
-          }`}
-        >
-          <Check size={15} strokeWidth={2.5} className="shrink-0 text-[hsl(var(--subsidie))]" aria-hidden="true" />
-          <span>
-            Je overzicht is ook gemaild naar <span className="font-semibold text-foreground">{gemaildNaar}</span>
-          </span>
-        </p>
+        <GemaildNaar
+          adres={gemaildNaar}
+          input={input}
+          overzichtUrl={overzichtUrl}
+          className={beweeg ? "animate-onthul" : ""}
+        />
       )}
 
       {/* De indeling volgt één hiërarchie: eerst de kern (het aantal en de ene
