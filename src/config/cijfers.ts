@@ -62,10 +62,10 @@ export const GEMIDDELDE_REGELINGEN_ZIN = `Gemiddeld vinden we ${GEMIDDELD_AANTAL
  * (src/components/sections/Cijfers.tsx, staat op de homepage en op
  * /over-ons).
  *
- * Alle drie geverifieerd op 2026-09-08 in de CRM-database. Deze getallen
+ * Bron en datum staan per cijfer in het commentaar. Deze getallen
  * groeien; bij een update pas je hier de waarde en de datum in het
- * commentaar aan, en verder niets. De eenheid en het onderschrift staan
- * er expres bij, zodat getal en tekst nooit uit elkaar kunnen lopen.
+ * commentaar aan, en verder niets. Het onderschrift staat er expres
+ * bij, zodat getal en tekst nooit uit elkaar kunnen lopen.
  *
  * De waarden zijn getallen en geen tekst, omdat de band ernaartoe telt
  * zodra hij in beeld komt. De opmaak (duizendtallen, decimalen) gebeurt
@@ -73,33 +73,28 @@ export const GEMIDDELDE_REGELINGEN_ZIN = `Gemiddeld vinden we ${GEMIDDELD_AANTAL
  * ------------------------------------------------------------------ */
 
 /**
- * Vierkante meters isolatie die wij hebben geregeld. Op 2026-09-08 stond er
- * 9.958 m² in de offerteregels (dak 2.596, gevel 3.698, vloer/zolder 2.499,
- * glas 1.042), getoond als "10.000+". Op 2026-10-22 heeft de opdrachtgever
- * het bijgesteld naar "20.000+": het oude cijfer was achterhaald. De "+" dekt
- * de groei sinds die opgave. Zakt het cijfer ooit, rond dan naar beneden af.
+ * Bewoners die wij hebben geholpen. Opgave van Voortraject zelf (november
+ * 2026), inclusief de aanvragen per telefoon. De "+" dekt de groei sindsdien.
  *
- * Het onderschrift zegt Noord-Nederland en niet Groningen en Drenthe.
- * Gemeten is er in Groningen en Drenthe, en dat ligt allebei in
- * Noord-Nederland, dus de claim blijft waar; de bredere formulering sluit
- * bezoekers uit Friesland niet uit.
+ * Verving op 2026-12-17 "20.000+ m² isolatie geregeld": een aantal mensen
+ * zegt een bewoner meer dan een aantal vierkante meters.
  */
-export const CIJFER_ISOLATIE = {
-  waarde: 20000,
+export const CIJFER_BEWONERS = {
+  waarde: 1000,
   achtervoegsel: "+",
-  eenheid: "m²",
-  onderschrift: "isolatie geregeld voor woningen in Noord-Nederland",
+  onderschrift: "bewoners geholpen",
 } as const;
 
 /**
  * Wat de isolatie die wij regelen een woning per jaar aan gas scheelt,
  * gemiddeld en vóór subsidie.
  *
- * Dit cijfer is afgeleid en niet geteld, anders dan de m² hierboven. De
- * afleiding, zodat iedereen hem kan narekenen:
+ * Dit cijfer is afgeleid en niet geteld. De afleiding, zodat iedereen hem
+ * kan narekenen:
  *
- *  - De 9.958 m² hierboven, verdeeld over dak (26%), gevel (37%),
- *    vloer en zolder (25%) en glas (10%).
+ *  - De 9.958 m² isolatie die op 2026-09-08 in de offerteregels stond: dak
+ *    2.596 (26%), gevel 3.698 (37%), vloer en zolder 2.499 (25%) en glas
+ *    1.042 (10%).
  *  - De besparing per maatregel uit src/data/isolatie.ts, de cijfers van
  *    Milieu Centraal, bij hun gasprijs van € 1,37 per m³ voor 2026 tot 2040.
  *    Gemiddeld over de vier woningtypen: dak € 550, spouw € 548,
@@ -116,7 +111,7 @@ export const CIJFER_ISOLATIE = {
  * ondergrens van wat hier verdedigbaar is.
  *
  * Bewust géén subsidie in dit bedrag: dit is de lagere energierekening, niet
- * wat een regeling bijdraagt. En bewust geen "+" zoals bij de m² hierboven:
+ * wat een regeling bijdraagt. En bewust geen "+" zoals bij de bewoners hierboven:
  * een gemiddelde met een plusteken erachter is geen gemiddelde meer. Het
  * achtervoegsel is hier ",-", dat het bedrag afmaakt zonder er een ondergrens
  * van te maken; het component zet het in oker, net als de "+".

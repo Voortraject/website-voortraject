@@ -13,13 +13,13 @@ const { useGoogleReviewsMock } = vi.hoisted(() => ({ useGoogleReviewsMock: vi.fn
 vi.mock("@/hooks/useGoogleReviews", () => ({ useGoogleReviews: useGoogleReviewsMock }));
 
 import { Cijfers } from "@/components/sections/Cijfers";
-import { CIJFER_BESPARING, CIJFER_GOOGLE, CIJFER_ISOLATIE } from "@/config/cijfers";
+import { CIJFER_BESPARING, CIJFER_BEWONERS, CIJFER_GOOGLE } from "@/config/cijfers";
 
 const STATS_LIVE = { reviews: null, stats: { rating: 4.9, user_rating_count: 26 } };
 
 describe("cijferband", () => {
   it("maakt de getallen op zoals ze in de config staan", () => {
-    expect(CIJFER_ISOLATIE.waarde).toBe(20000);
+    expect(CIJFER_BEWONERS.waarde).toBe(1000);
     expect(CIJFER_BESPARING.waarde).toBe(500);
   });
 
@@ -28,9 +28,8 @@ describe("cijferband", () => {
 
     const tekst = render(<Cijfers />).container.textContent ?? "";
 
-    expect(tekst).toContain(`20.000${CIJFER_ISOLATIE.achtervoegsel}`);
-    expect(tekst).toContain(CIJFER_ISOLATIE.eenheid);
-    expect(tekst).toContain(CIJFER_ISOLATIE.onderschrift);
+    expect(tekst).toContain(`1.000${CIJFER_BEWONERS.achtervoegsel}`);
+    expect(tekst).toContain(CIJFER_BEWONERS.onderschrift);
     expect(tekst).toContain(CIJFER_BESPARING.voorvoegsel);
     expect(tekst).toContain(`500${CIJFER_BESPARING.achtervoegsel}`);
     expect(tekst).toContain(CIJFER_BESPARING.onderschrift);
