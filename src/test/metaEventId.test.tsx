@@ -128,8 +128,10 @@ describe("event_id en herkomst bij subsidiecheck_lead", () => {
     fireEvent.click(screen.getByRole("button", { name: /^Bekijk mijn/ }));
 
     await waitFor(() => expect(onOntgrendeld).toHaveBeenCalled(), { timeout: 5_000 });
+    // Zonder `actie`: de postvakcheck (actie "mailcheck") gaat naar dezelfde function.
     const verzoek = (fetchMock.mock.calls as unknown as [string, RequestInit][]).find(
-      ([url]) => url === "https://functions.test/subsidiecheck-mail",
+      ([url, opties]) =>
+        url === "https://functions.test/subsidiecheck-mail" && !JSON.parse(opties.body as string).actie,
     );
     expect(verzoek).toBeDefined();
     const body = JSON.parse(verzoek![1].body as string);

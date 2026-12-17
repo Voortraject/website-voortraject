@@ -18,6 +18,8 @@ export type BekendContact = {
   telefoon?: string;
   /** Id van de zojuist aangemaakte lead in het CRM, als de function die teruggaf. */
   leadId?: string;
+  /** Bewijs dat deze browser de lead aanmaakte; nodig om het e-mailadres te verbeteren. */
+  wijzigbewijs?: string;
   /**
    * De gekozen tegels uit de poort ("Waar wil je hulp bij?"). Alleen nodig als
    * een latere klik of vraag zonder lead-id toch een nieuwe lead wordt: dan
@@ -52,6 +54,7 @@ export function leesContact(): BekendContact | null {
       email: data.email,
       telefoon: typeof data.telefoon === "string" ? data.telefoon : undefined,
       leadId: typeof data.leadId === "string" ? data.leadId : undefined,
+      wijzigbewijs: typeof data.wijzigbewijs === "string" ? data.wijzigbewijs : undefined,
       hulpvragen:
         Array.isArray(data.hulpvragen) && data.hulpvragen.every((h) => typeof h === "string")
           ? data.hulpvragen
@@ -63,12 +66,8 @@ export function leesContact(): BekendContact | null {
 }
 
 /**
- * Vult het bewaarde contact aan, bijvoorbeeld met een later opgegeven nummer.
- *
- * Op dit moment roept geen enkel scherm dit aan: het vraagblok op het resultaat
- * vroeg om een telefoonnummer zodra je "Gebeld" koos, en die keuze is eruit
- * gehaald. De functie blijft staan omdat de poort het enige punt is waar een
- * nummer binnenkomt en een tweede invoerpunt zo weer aan te sluiten is.
+ * Vult het bewaarde contact aan. Gebruikt door GemaildNaar, als de bezoeker zijn
+ * e-mailadres op het resultaat verbetert.
  */
 export function vulContactAan(velden: Partial<BekendContact>): void {
   const huidig = leesContact();

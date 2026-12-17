@@ -40,6 +40,11 @@ describe("privacyverklaring", () => {
     );
   });
 
+  it("zegt dat de subsidiecheck het volledige adres laat controleren (postvak.ts)", () => {
+    const { container } = render(<Privacy />);
+    expect(container.textContent).toContain("Daarvoor gaat uw volledige e-mailadres naar Verifalia");
+  });
+
   it("laat geen ruwe link-opmaak op de pagina staan", () => {
     const { container } = render(<Privacy />);
     expect(container.textContent).not.toMatch(/\]\(https?:/);

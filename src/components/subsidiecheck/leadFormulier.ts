@@ -265,7 +265,7 @@ export async function verstuurSubsidiecheckLead(args: {
   turnstileToken?: string;
   /** Hetzelfde id als `event_id` in de `subsidiecheck_lead`-push (deduplicatie bij Meta). */
   eventId?: string;
-}): Promise<{ leadId?: string }> {
+}): Promise<{ leadId?: string; wijzigbewijs?: string }> {
   const {
     waarden,
     input,
@@ -354,11 +354,85 @@ export async function verstuurSubsidiecheckLead(args: {
   // gefaalde parse) leveren gewoon niets op en dan valt een later bericht terug
   // op een nieuwe lead. Nooit hierop laten struikelen: de lead staat al veilig.
   try {
-    const data = (await res.json()) as { leadId?: unknown };
-    return typeof data.leadId === "string" ? { leadId: data.leadId } : {};
+    const data = (await res.json()) as { leadId?: unknown; wijzigbewijs?: unknown };
+    return {
+      ...(typeof data.leadId === "string" ? { leadId: data.leadId } : {}),
+      ...(typeof data.wijzigbewijs === "string" ? { wijzigbewijs: data.wijzigbewijs } : {}),
+    };
   } catch {
     return {};
   }
+}
+
+/**
+ * Vraagt de function of het postvak bestaat (actie "mailcheck"). Voor useEmailControle.
+ * Elke fout, en een oudere function die deze actie niet kent, is "onbekend".
+ */
+export async function controleerPostvak(email: string): Promise<"bestaat_niet" | "onbekend"> {
+  if (isTestmodus() || !MAIL_FUNCTIE_URL) return "onbekend";
+  const res = await fetch(MAIL_FUNCTIE_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      apikey: SUPABASE_EXTERNAL_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_EXTERNAL_ANON_KEY}`,
+    },
+    body: JSON.stringify({ actie: "mailcheck", email }),
+  });
+  if (!res.ok) return "onbekend";
+  const data = (await res.json()) as { postvak?: unknown };
+  return data.postvak === "bestaat_niet" ? "bestaat_niet" : "onbekend";
+}
+
+/**
+ * Verbetert het e-mailadres van de lead uit deze sessie en stuurt het overzicht naar het
+ * nieuwe adres (actie "adres_wijzigen"). Geen naam of telefoon mee: de function leest die
+ * van de lead zelf. `mailed` is false als het adres wel is aangepast maar er geen mail uitging.
+ */
+export async function wijzigEmailadres(args: {
+  leadId: string;
+  wijzigbewijs: string;
+  oud: string;
+  nieuw: string;
+  input: SubsidieCheckInput;
+  overzichtUrl?: string;
+  turnstileToken?: string;
+}): Promise<{ mailed: boolean; wijzigbewijs?: string }> {
+  const { leadId, wijzigbewijs, oud, nieuw, input, overzichtUrl, turnstileToken } = args;
+  if (isTestmodus() || !MAIL_FUNCTIE_URL) {
+    meldTestmodus("e-mailadres niet aangepast", { leadId, nieuw });
+    return { mailed: false };
+  }
+  const res = await fetch(MAIL_FUNCTIE_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      apikey: SUPABASE_EXTERNAL_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_EXTERNAL_ANON_KEY}`,
+    },
+    body: JSON.stringify({
+      actie: "adres_wijzigen",
+      leadId,
+      wijzigbewijs,
+      email: oud,
+      nieuwEmail: nieuw,
+      turnstileToken,
+      input: {
+        postcode: normalizePostcode(input.postcode),
+        huisnummer: input.huisnummer,
+        toevoeging: input.toevoeging?.trim() || undefined,
+        bewonertype: input.bewonertype,
+        maatregelen: input.maatregelen,
+      },
+      overzichtUrl,
+    }),
+  });
+  if (!res.ok) throw new MailFunctieFout(res.status, "subsidiecheck-mail (adres wijzigen)", await leesMelding(res));
+  const data = (await res.json()) as { mailed?: unknown; wijzigbewijs?: unknown };
+  return {
+    mailed: data.mailed === true,
+    wijzigbewijs: typeof data.wijzigbewijs === "string" ? data.wijzigbewijs : undefined,
+  };
 }
 
 /** Maximale lengte van een vraag, gelijk aan het bericht op het contactformulier. */

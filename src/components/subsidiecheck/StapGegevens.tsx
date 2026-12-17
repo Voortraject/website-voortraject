@@ -21,6 +21,7 @@ import { bewaarContact } from "./contactOpslag";
 import { Energielabel } from "./Energielabel";
 import { Luchtfoto } from "./Luchtfoto";
 import {
+  controleerPostvak,
   MIN_INVULTIJD_MS,
   schrijfSubsidiecheckLead,
   valideerContact,
@@ -157,12 +158,16 @@ export const StapGegevens = ({ input, adres, onOntgrendeld, overzichtUrl }: Stap
   const [voornaam, setVoornaam] = useState("");
   const [achternaam, setAchternaam] = useState("");
   const [email, setEmail] = useState("");
-  // Typefout-suggestie en domeincheck (zie src/hooks/useEmailControle.ts). Het overzicht gaat
-  // per mail naar dit adres: een vertypt domein betekent een bewoner die niets ontvangt.
-  const emailControle = useEmailControle(email, (nieuw) => {
-    setEmail(nieuw);
-    setFout(null);
-  });
+  // Typefout-suggestie, domeincheck en postvakcheck (zie src/hooks/useEmailControle.ts). Het
+  // overzicht gaat per mail naar dit adres: een typefout betekent een bewoner die niets ontvangt.
+  const emailControle = useEmailControle(
+    email,
+    (nieuw) => {
+      setEmail(nieuw);
+      setFout(null);
+    },
+    controleerPostvak,
+  );
   const [telefoon, setTelefoon] = useState("");
   // Pas na een klik op versturen: een veld dat dan nog leeg is, wordt rood
   // tot het gevuld is.
@@ -355,7 +360,7 @@ export const StapGegevens = ({ input, adres, onOntgrendeld, overzichtUrl }: Stap
         onOntgrendeld();
         return;
       }
-      const { leadId } = await verstuurSubsidiecheckLead({
+      const { leadId, wijzigbewijs } = await verstuurSubsidiecheckLead({
         waarden: resultaat.waarden,
         input,
         adres,
@@ -372,7 +377,7 @@ export const StapGegevens = ({ input, adres, onOntgrendeld, overzichtUrl }: Stap
       });
       // Onthouden voor de rest van deze sessie: het resultaat vraagt deze gegevens
       // dan niet opnieuw, en een vraag daar landt bij dezelfde lead.
-      bewaarContact({ ...resultaat.waarden, leadId, hulpvragen: gekozenLabels });
+      bewaarContact({ ...resultaat.waarden, leadId, wijzigbewijs, hulpvragen: gekozenLabels });
       // Geen persoonsgegevens in het event (privacy) — alleen grove context.
       pushGtmEvent("subsidiecheck_lead", {
         bewonertype: input.bewonertype,
