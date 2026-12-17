@@ -153,6 +153,19 @@ describe("Energiesubsidiewijzer-API: velden vertalen", () => {
     expect(naarRegeling(fixture.find((r) => r.Id === "2559")!).aanbieder).toBe("SNN");
   });
 
+  it("noemt SNN bij de Isolatieaanpak, waar de bron RVO opgeeft", () => {
+    const bron = fixture.find((r) => r.Id === "3143")!;
+    // Geeft de bron hier ooit zelf SNN op, dan kan AANBIEDER_PER_REGELING weg.
+    expect(bron.ProviderName).toContain("RVO");
+    const isolatieaanpak = naarRegeling(bron);
+    expect(isolatieaanpak.aanbieder).toBe("SNN");
+    // Alleen de naam verandert: het blijft een rijksregeling, in die groep.
+    expect(isolatieaanpak.niveau).toBe("rijk");
+    // Bij ISDE klopt RVO wel.
+    const isde = fixture.find((r) => r.Title === "ISDE-subsidie Rijksoverheid")!;
+    expect(naarRegeling(isde).aanbieder).toBe("RVO");
+  });
+
   it("noemt dezelfde organisatie overal hetzelfde", () => {
     // De bron schrijft SNN op drie manieren, en zonder normalisatie stond op de
     // ene kaart "SNN" en op de kaart ernaast de volledige naam.

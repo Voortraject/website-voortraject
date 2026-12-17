@@ -91,8 +91,20 @@ const AANBIEDER_ALIAS: Record<string, string> = {
   "svn stimuleringsfonds volkshuisvesting nederlandse gemeenten": "SVn",
 };
 
+// Regelingen waar de bron een andere instantie noemt dan waar de bewoner moet
+// zijn. De Isolatieaanpak (Nij Begun) is rijksbeleid en staat bij de bron op naam
+// van RVO, maar de aanvraag loopt via SNN. RVO zegt dat zelf ook:
+// https://www.rvo.nl/onderwerpen/maatregel-29
+// Alleen de naam op de kaart: niveauVan() blijft naar de bron kijken.
+const AANBIEDER_PER_REGELING: Record<string, string> = {
+  "isolatieaanpak-groningen-en-noord-drenthe": "SNN",
+};
+
 /** De naam van de aanbieder zoals hij op de kaart komt te staan. */
 export function aanbiederVan(regeling: EswApiRegeling, niveau: SubsidieNiveau): string {
+  const vast = AANBIEDER_PER_REGELING[idVan(regeling)];
+  if (vast) return vast;
+
   const naam = schoon(regeling.ProviderName ?? "");
   if (!naam) return NIVEAU_AANBIEDER[niveau];
 
