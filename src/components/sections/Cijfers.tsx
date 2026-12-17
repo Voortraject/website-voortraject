@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
-import { Euro, Layers } from "lucide-react";
+import { Euro, Users } from "lucide-react";
 
 import { Ster } from "@/components/Sterren";
-import { CIJFER_BESPARING, CIJFER_GOOGLE, CIJFER_ISOLATIE } from "@/config/cijfers";
+import { CIJFER_BESPARING, CIJFER_BEWONERS, CIJFER_GOOGLE } from "@/config/cijfers";
 import { useGoogleReviews } from "@/hooks/useGoogleReviews";
 import { minderBeweging, useStaffel } from "@/lib/beweging";
 import "@/styles/home-onder.css";
@@ -113,7 +113,6 @@ type CijferProps = {
   decimalen?: number;
   voorvoegsel?: string;
   achtervoegsel?: string;
-  eenheid?: string;
   ster?: boolean;
   onderschrift: string;
   telt: boolean;
@@ -130,7 +129,6 @@ const Cijfer = ({
   decimalen = 0,
   voorvoegsel,
   achtervoegsel,
-  eenheid,
   ster,
   onderschrift,
   telt,
@@ -143,7 +141,7 @@ const Cijfer = ({
   // Het tellende getal is voor schermlezers alleen ruis; die krijgen de
   // eindwaarde in één keer, precies zoals de bezoeker hem na de animatie
   // ziet staan.
-  const volledig = [voorvoegsel, `${opmaak(waarde, decimalen)}${achtervoegsel ?? ""}`, eenheid]
+  const volledig = [voorvoegsel, `${opmaak(waarde, decimalen)}${achtervoegsel ?? ""}`]
     .filter(Boolean)
     .join(" ");
 
@@ -157,7 +155,6 @@ const Cijfer = ({
           {/* "+" en ",-" in donker oker: gewoon oker haalt als tekst op een
               lichte tegel geen contrast. */}
           {achtervoegsel && <span className="text-[hsl(var(--niveau-gemeente))]">{achtervoegsel}</span>}
-          {eenheid && <span className="ml-1 text-[0.6em]">{eenheid}</span>}
           {ster && <Ster size="0.75em" className="ml-1.5 inline-block align-[-0.06em] text-accent" />}
         </span>
       </p>
@@ -187,17 +184,16 @@ export const Cijfers = () => {
         </h2>
 
         {/* Op de telefoon en tablet onder elkaar, lage tegels met het icoon naast
-            het getal. Pas vanaf lg naast elkaar: smaller past "20.000+ m²" er
-            naast het icoon niet groot genoeg in. */}
+            het getal. Pas vanaf lg naast elkaar. */}
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-3 lg:gap-5">
           <Cijfer
-            {...CIJFER_ISOLATIE}
+            {...CIJFER_BEWONERS}
             telt={telt}
             tegel="hs-blauw"
             kleur="text-[hsl(var(--rs-getal))]"
             rondje={
               <span className="hs-rondje hs-rondje-ink">
-                <Layers size={19} strokeWidth={2} aria-hidden="true" />
+                <Users size={19} strokeWidth={2} aria-hidden="true" />
               </span>
             }
           />
